@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coco Realty akiya demo</title>
-<meta name="claude:search" content="Demo website for Coco Realty, an Osaka real estate company, in English, Japanese and Traditional Chinese, that helps beginner investors explore akiya, the vacant homes of Japan. Visitors search more than 700 real houses for sale from official town and prefecture akiya banks on a map of Japan, paste a listing or search the web, then test a flip with every Japanese tax and fee counted, read a buyer guide and take a fit quiz, which prepares a WhatsApp or email enquiry, plus a one-step landing page for ads. Magazine style with serif headlines, large square photographs, vertical Japanese lettering and night indigo. Also: house flipping calculator, Japan property lead site, real estate website prototype.">
-<meta name="description" content="Search more than 700 real vacant houses in Japan and see the full cost of buying, repairing and keeping one.">
+<meta name="claude:search" content="Demo website for Coco Realty, an Osaka real estate company, in English, Japanese and Traditional Chinese, that helps beginner investors explore akiya, the vacant homes of Japan. Visitors search more than 500 real houses for sale in western Japan from public akiya banks on a map, paste a listing or search the web, then test a flip with every Japanese tax and fee counted, read a buyer guide and take a fit quiz, which prepares a WhatsApp or email enquiry, plus a one-step landing page for ads. Magazine style with serif headlines, large square photographs, vertical Japanese lettering and night indigo. Also: house flipping calculator, Japan property lead site, real estate website prototype.">
+<meta name="description" content="Search more than 500 real vacant houses in western Japan and see the full cost of buying, repairing and keeping one.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Coco Realty, vacant houses in Japan">
+<meta property="og:title" content="Coco Realty, vacant houses in western Japan">
 <meta property="og:description" content="The house is cheap. Then you open the door.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://keres-support.github.io/coco-realty-akiya-site/img/hero.jpg">
@@ -26,7 +26,7 @@
 <section id="v-home">
 <div class="cover"><img src="img/hero.jpg" alt="" fetchpriority="high"><div class="in"><div class="tx">
 <h1 data-i="h.t">The house is cheap. Then you open the door.</h1>
-<p data-i="h.s">Vacant homes in Japan, with the repairs, fees and upkeep counted in.</p>
+<p data-i="h.s">Vacant homes in western Japan, with the repairs, fees and upkeep counted in.</p>
 <a class="btn lamp" href="#homes" data-i="r.b">Search {n} real houses</a></div>
 <span class="v" lang="ja" aria-hidden="true">日本の空き家</span></div></div>
 
@@ -37,18 +37,14 @@
 
 <div class="in tw"><div class="ttl" style="margin-bottom:26px"><h2 data-i="tw.t">See the towns</h2><p class="mute" data-i="tw.p">Real photos of places where these houses are for sale. Choose a town to see its houses.</p></div><ul id="towns"></ul><p class="sm mute" style="margin-top:18px" data-i="tw.n">The photos show the area, not the houses. Resized from Wikimedia Commons under the licenses shown.</p></div>
 
-<div class="in" style="padding-bottom:clamp(26px,3vw,44px)"><h2 data-i="ex.t">Three examples, costed in full</h2></div>
-<div id="feat"></div>
-<p class="in sm mute" style="padding-top:26px" data-i="h.note">These three example homes are invented and the photos are AI-generated.</p>
-
 <div class="night" style="margin-top:clamp(64px,9vw,136px)"><div class="in gap money">
-<div class="hd"><h2 data-i="w.t">What year one really costs</h2><div class="tabs" id="ice-tabs" role="group" aria-label="Sample home"></div></div>
+<div class="hd"><h2 data-i="w.t">What year one really costs</h2><div class="tabs" id="ice-tabs" role="group" aria-label="House"></div></div>
 <div><div class="sum1" id="ice-tot"></div><p id="ice-say" style="margin-top:14px"></p></div>
 <div><div class="stk" id="ice-bar" aria-hidden="true"></div></div><ul class="key" id="ice"></ul>
-<div class="row" style="align-items:center;justify-content:space-between"><p class="sm" data-i="w.n">Invented homes, estimated figures. Fees and taxes to be confirmed by a licensed professional.</p><button class="btn line" id="ice-go" data-i="w.full">Change every number yourself</button></div>
+<div class="row" style="align-items:center;justify-content:space-between"><p class="sm" data-i="w.n">Real listings. Repairs, taxes and upkeep are estimates, to be confirmed by a licensed professional.</p><button class="btn line" id="ice-go" data-i="w.full">Change every number yourself</button></div>
 </div></div>
 
-<div class="in gap" style="padding-bottom:0"><div class="ttl" style="margin-bottom:26px"><h2 data-i="ho.t">Would it flip?</h2><p class="mute" data-i="ho.p">Buy, repair and sell within a year, with every tax and fee counted. Same five houses, invented resale prices.</p></div><div id="flips"></div></div>
+<div class="in gap" style="padding-bottom:0"><div class="ttl" style="margin-bottom:26px"><h2 data-i="ho.t">What it must sell for</h2><p class="mute" data-i="ho.p">The same five houses, bought, repaired and held for a year. Sell for less than the last figure and you lose money.</p></div><div id="flips"></div></div>
 
 <div class="in gap why3"><h2 data-i="a.t">Why so cheap?</h2><ul>
 <li><h3 data-i="a.1">Nobody is left to live there</h3><p class="mute" data-i="a.1p">Families move to the city or owners pass away. Some towns collect these homes in an akiya bank.</p></li>
@@ -65,21 +61,17 @@
 </section>
 
 <section id="v-homes" hidden><div class="in pg">
-<div class="ttl"><h1 tabindex="-1" data-i="l.t">Find a house</h1><p class="mute" data-i="l.p">{n} real houses from {s} public akiya bank sites in {p} prefectures. Any of them can go straight into the flip calculator.</p></div>
+<div class="ttl"><h1 tabindex="-1" data-i="l.t">Find a house</h1><p class="mute" data-i="l.p">{n} real houses from {s} public akiya bank sites in {p} prefectures of western Japan. Any of them can go straight into the flip calculator.</p></div>
 <div class="tabs3" id="src" role="group" aria-label="Where to look"></div>
 <div id="s-real">
 <div class="srch"><div><div class="map" id="map" role="group" aria-label="Japan"></div><p class="sm mute" style="margin-top:14px" data-i="re.map">Houses we list in each prefecture. Choose one to filter.</p></div><div class="sf"><div class="fld w"><label for="re-q" data-i="re.q">Town, prefecture or listing number</label><input id="re-q" autocomplete="off"></div><div class="fld"><label for="re-pref" data-i="re.pref">Prefecture</label><select id="re-pref"></select></div><div class="fld"><label for="re-max" data-i="w2.max">Highest price</label><input id="re-max" inputmode="numeric" placeholder="¥" autocomplete="off"></div><div class="fld"><label for="re-y" data-i="l.age">Built</label><select id="re-y"></select></div><div class="fld"><label for="re-sort" data-i="l.sort">Sort by</label><select id="re-sort"></select></div><button class="lk" id="re-reset" data-i="l.reset">Clear filters</button></div></div>
 <div class="rc"><p id="re-count" role="status"></p><p class="sm mute"><span id="re-seen"></span> <span data-i="re.warn">A house may have sold since, so open the official listing before you rely on it. Totals with repairs are our rough estimate, not the seller’s.</span></p><p id="re-say" class="sm" role="status"></p></div>
 <ul id="re-list"></ul><button class="btn line" id="re-more" style="margin-top:28px"></button>
 <div class="srcs"><h2 data-i="re.src">Where these houses come from</h2><p class="mute" style="margin-top:10px" data-i="re.srcp">Facts only, read from public pages. Photos and full descriptions stay on the official listing. Rentals, bare land, sold houses and houses under negotiation are left out.</p><ul class="sl" id="re-src"></ul></div></div>
-<div id="s-sample" hidden>
-<div class="filt f5"><div class="fld"><label for="f-q" data-i="l.q">Keyword</label><input id="f-q" autocomplete="off"></div><div class="fld"><label for="f-max" data-i="l.max">Most you can spend, repairs included</label><input id="f-max" inputmode="numeric" placeholder="¥" autocomplete="off"></div><div class="fld"><label for="f-region" data-i="l.region">Region</label><select id="f-region"></select></div><div class="fld"><label for="f-cond" data-i="l.cond">Condition</label><select id="f-cond"></select></div><div class="fld"><label for="f-sort" data-i="l.sort">Sort by</label><select id="f-sort"></select></div><button class="lk" id="f-reset" data-i="l.reset">Clear filters</button></div>
-<p id="count" class="sm mute" role="status" style="padding:10px 0 26px"></p><div id="homes"></div></div>
 <div id="s-paste" class="find2" hidden><div class="stk2"><h2 data-i="pa.t">Test a house you found</h2><p class="mute" data-i="pa.p">Paste the text of a listing in Japanese or English. The price, sizes, age and problems are read out for you.</p><div class="fld"><label for="pa-text" data-i="pa.l">Listing text</label><textarea id="pa-text" rows="9"></textarea></div><div><button class="btn" id="pa-go" data-i="pa.go">Read the listing</button></div><p id="pa-msg" class="mute" role="status"></p></div><div id="pa-out"></div></div>
-<div id="s-web" class="find2" hidden><form id="w-form" class="stk2"><h2 data-i="w2.t">Search houses for sale now</h2><p class="mute" data-i="w2.p">Say where and how much. Claude searches public web pages and lists what it finds, with a link to each source. It uses your own Claude account.</p><div class="fld"><label for="w-area" data-i="w2.area">Area</label><input id="w-area" value="Nagano" autocomplete="off"></div><div class="fld"><label for="w-max" data-i="w2.max">Highest price</label><input id="w-max" inputmode="numeric" value="5,000,000" autocomplete="off"></div><div class="fld"><label for="w-want" data-i="w2.want">Anything else (optional)</label><input id="w-want" autocomplete="off"></div><div class="row"><button class="btn" id="w-go" data-i="w2.go">Search the web</button><button type="button" class="btn line" id="w-stop" data-i="w.stop" hidden>Stop</button></div><p id="w-msg" class="mute" role="status"></p></form><div id="w-out"></div></div>
+<div id="s-web" class="find2" hidden><form id="w-form" class="stk2"><h2 data-i="w2.t">Search houses for sale now</h2><p class="mute" data-i="w2.p">Say where and how much. Claude searches public web pages and lists what it finds, with a link to each source. It uses your own Claude account.</p><div class="fld"><label for="w-area" data-i="w2.area">Area</label><input id="w-area" value="Wakayama" autocomplete="off"></div><div class="fld"><label for="w-max" data-i="w2.max">Highest price</label><input id="w-max" inputmode="numeric" value="5,000,000" autocomplete="off"></div><div class="fld"><label for="w-want" data-i="w2.want">Anything else (optional)</label><input id="w-want" autocomplete="off"></div><div class="row"><button class="btn" id="w-go" data-i="w2.go">Search the web</button><button type="button" class="btn line" id="w-stop" data-i="w.stop" hidden>Stop</button></div><p id="w-msg" class="mute" role="status"></p></form><div id="w-out"></div></div>
 <div id="mine" style="margin-top:clamp(40px,5vw,70px)"></div>
 <div class="srcs"><h2 data-i="sr.t">Look further</h2><ul>
-<li><a href="https://rakuen-akiya.jp/housesearch/" target="_blank" rel="noopener" data-i="sr.0">Nagano Prefecture akiya bank</a><p class="mute" data-i="sr.0p">676 used houses listed on December 25, 2026</p></li>
 <li><a href="https://www.homes.co.jp/akiyabank/" target="_blank" rel="noopener" data-i="sr.1">LIFULL HOME’S akiya bank</a><p class="mute" data-i="sr.1p">Homes registered by towns across Japan</p></li>
 <li><a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" data-i="sr.3">Real Estate Information Library</a><p class="mute" data-i="sr.3p">What nearby homes really sold for, from the government</p></li></ul></div>
 </div></section>
@@ -101,11 +93,22 @@
 
 <section id="v-fit" hidden><div class="qz"><div class="ph"><img src="img/nagano.jpg" alt="Thatched farmhouse in the hills"></div><div class="quiz" id="quiz"></div></div></section>
 
-<section id="v-partner" hidden><div class="in pg">
-<div class="ttl"><h1 tabindex="-1" data-i="p.t">Agent view</h1><p class="mute" data-i="p.p">What Coco Realty would see. The people below are invented. Finish the fit quiz and your own entry appears at the top.</p></div>
-<div class="cnt" id="sum"></div>
-<div class="filt p"><div class="fld"><label for="p-budget" data-i="p.budget">Total budget</label><select id="p-budget"></select></div><div class="fld"><label for="p-goal" data-i="p.goal">Goal</label><select id="p-goal"></select></div><div class="fld"><label for="p-sort" data-i="l.sort">Sort by</label><select id="p-sort"></select></div><button class="lk" id="p-reset" data-i="l.reset">Clear filters</button></div>
-<div id="leads"></div><p style="margin-top:34px"><a class="lk" href="#start" data-i="p.ad">Open the landing page for ads</a></p></div></section>
+<section id="v-leads" hidden><div class="in pg">
+<div class="ttl"><h1 tabindex="-1" data-i="d2.t">Leads</h1><p class="mute" data-i="d2.p"></p></div>
+<div class="tabs3" id="ld-tabs" role="group" aria-label="Leads"></div>
+<div id="ld-h">
+<div class="cnt st5" id="ld-sum"></div>
+<div class="filt f5"><div class="fld"><label for="ld-which" data-i="d2.which"></label><select id="ld-which"></select></div><div class="fld"><label for="ld-pref" data-i="re.pref">Prefecture</label><select id="ld-pref"></select></div><div class="fld"><label for="ld-max" data-i="d2.max"></label><input id="ld-max" inputmode="numeric" placeholder="¥" autocomplete="off"></div><div class="fld"><label for="ld-sort" data-i="l.sort">Sort by</label><select id="ld-sort"></select></div><button class="lk" id="ld-reset" data-i="l.reset">Clear filters</button></div>
+<div class="lc"><p id="ld-count" role="status"></p><button class="lk" data-dl data-i="d2.dl"></button><p class="sm mute" data-i="d2.best"></p></div>
+<ul id="ld-list"></ul><button class="btn line" id="ld-more" style="margin-top:28px"></button></div>
+<div id="ld-b" hidden>
+<form id="b-form" class="bf" novalidate><div class="fld w"><label for="b-text" data-i="d2.paste"></label><textarea id="b-text" rows="5"></textarea></div><div class="w"><button type="button" class="btn line" id="b-read" data-i="d2.read"></button></div>
+<div class="fld"><label for="b-n" data-i="d2.name"></label><input id="b-n" autocomplete="off"></div><div class="fld"><label for="b-m" data-i="d2.con"></label><input id="b-m" autocomplete="off"></div>
+<div class="fld"><label for="b-budget" data-i="d2.bud"></label><select id="b-budget"></select></div><div class="fld"><label for="b-where" data-i="d2.where"></label><select id="b-where"></select></div><div class="fld"><label for="b-time" data-i="d2.time"></label><select id="b-time"></select></div><div class="fld"><label for="b-goal" data-i="d2.goal"></label><select id="b-goal"></select></div>
+<div class="w"><p id="b-msg" role="status"></p><button class="btn" data-i="d2.add"></button></div></form>
+<div class="lc"><p id="b-count" role="status"></p><button class="lk" data-dl data-i="d2.dl"></button></div><ul id="b-list"></ul></div>
+<p class="sm mute" style="margin-top:34px;max-width:70ch" data-i="d2.priv"></p><p><a class="lk" href="#start" data-i="d2.ad"></a></p>
+</div></section>
 
 <section id="v-start" hidden>
 <div class="lp night"><div class="ph"><img src="img/kyoto.jpg" alt=""></div><div class="tx"><h1 tabindex="-1" data-i="z.t">Tell us your budget. See five akiya now.</h1><p data-i="z.p">Real houses in Osaka and nearby prefectures, with repairs counted in. No sign-up.</p><div><p class="q" id="z-q" data-i="z.q">Your total budget, repairs included</p><div class="bud" id="z-bud" role="group" aria-labelledby="z-q"></div></div></div></div>
@@ -118,14 +121,15 @@
 <footer><div class="in">
 <div><div class="big bn">Coco Realty</div><p class="mute" style="margin-top:18px" data-i="ft.p">This is a demo. Quiz details stay on this page unless you choose to send them. Listings you paste and web searches are handled by Claude.</p></div>
 <div><h3 aria-level="2" data-i="ft.a">Company</h3><p class="mute" data-i="ft.a1">Coco Realty Co., Ltd., Dojima, Kita-ku, Osaka</p><p class="mute" data-i="ft.a2">Osaka Prefectural Governor License (2) No. 0062628</p></div>
-<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p><p><a href="#partner" data-i="ft.st">For agents</a></p></div>
+<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p></div>
 <details class="sm priv"><summary data-i="ft.c2">Privacy</summary><p data-i="ft.pv">This site has no accounts, tracking or advertising cookies. Your language and any houses you save stay in your own browser. It is hosted by GitHub and loads its lettering from Google, so both can see your IP address, as any web host can. If you choose to contact Coco Realty, the message goes through WhatsApp or your own email.</p></details>
-<p class="sm fine"><span data-i="ft.d">Figures are estimates for education, not legal, tax or investment advice. No returns are promised. Owning property in Japan does not grant a visa.</span> <span data-i="ft.ai">House photos are AI-generated and show invented examples, not the houses for sale.</span></p>
+<p class="sm fine"><span data-i="ft.d">Figures are estimates for education, not legal, tax or investment advice. No returns are promised. Owning property in Japan does not grant a visa.</span> <span data-i="ft.ai">Pictures of houses are AI-generated and do not show the houses for sale.</span></p>
 </div></footer>
 <script src="content.js"></script>
 <script src="zh.js"></script>
 <script src="houses.js"></script>
 <script src="engine.js"></script>
+<script src="leads.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

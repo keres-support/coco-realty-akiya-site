@@ -19,6 +19,8 @@ const TOWNS=[
 {img:'kushimoto',p:'wakayama',mj:'串本町',by:'663highland',lic:CC('BY-SA','4.0'),src:'180429_Hashiguiiwa_Kushimoto_Wakayama_pref_Japan06bs.jpg'}];
 /* Prefectures: key, English, Japanese, column and row on the tile map. */
 const PREF=[['hokkaido','Hokkaido','北海道',12,1],['aomori','Aomori','青森県',12,3],['akita','Akita','秋田県',11,4],['iwate','Iwate','岩手県',12,4],['yamagata','Yamagata','山形県',11,5],['miyagi','Miyagi','宮城県',12,5],['ishikawa','Ishikawa','石川県',8,6],['toyama','Toyama','富山県',9,6],['niigata','Niigata','新潟県',10,6],['fukushima','Fukushima','福島県',12,6],['fukui','Fukui','福井県',8,7],['gifu','Gifu','岐阜県',9,7],['nagano','Nagano','長野県',10,7],['gunma','Gunma','群馬県',11,7],['tochigi','Tochigi','栃木県',12,7],['ibaraki','Ibaraki','茨城県',13,7],['shimane','Shimane','島根県',4,8],['tottori','Tottori','鳥取県',5,8],['hyogo','Hyogo','兵庫県',6,8],['kyoto','Kyoto','京都府',7,8],['shiga','Shiga','滋賀県',8,8],['aichi','Aichi','愛知県',9,8],['yamanashi','Yamanashi','山梨県',10,8],['saitama','Saitama','埼玉県',11,8],['tokyo','Tokyo','東京都',12,8],['chiba','Chiba','千葉県',13,8],['yamaguchi','Yamaguchi','山口県',3,9],['hiroshima','Hiroshima','広島県',4,9],['okayama','Okayama','岡山県',5,9],['osaka','Osaka','大阪府',6,9],['nara','Nara','奈良県',7,9],['mie','Mie','三重県',8,9],['shizuoka','Shizuoka','静岡県',10,9],['kanagawa','Kanagawa','神奈川県',12,9],['saga','Saga','佐賀県',1,10],['fukuoka','Fukuoka','福岡県',2,10],['oita','Oita','大分県',3,10],['ehime','Ehime','愛媛県',4,11],['kagawa','Kagawa','香川県',5,11],['wakayama','Wakayama','和歌山県',7,10],['nagasaki','Nagasaki','長崎県',1,11],['kumamoto','Kumamoto','熊本県',2,11],['miyazaki','Miyazaki','宮崎県',3,11],['kochi','Kochi','高知県',4,12],['tokushima','Tokushima','徳島県',5,12],['kagoshima','Kagoshima','鹿児島県',2,12],['okinawa','Okinawa','沖縄県',1,13]];
+/* The site covers western Japan only: Kansai, Chugoku, Shikoku, Kyushu and Okinawa. Add a prefecture key to show its houses. */
+const WEST=['shiga','kyoto','osaka','hyogo','nara','wakayama','tottori','shimane','okayama','hiroshima','yamaguchi','tokushima','kagawa','ehime','kochi','fukuoka','saga','nagasaki','kumamoto','oita','miyazaki','kagoshima','okinawa'];
 const LANGS=[['en','EN'],['ja','日本語'],['zh','中文']];
 const T={en:{
 'tw.c':'{n} houses from {v}','tw.by':'Photo: {b}',
@@ -213,12 +215,12 @@ const T={en:{
 'r.long':'more than five',
 'r.see':'See the breakdown',
 'r.note':'Cash purchase, private seller, no loan. Not tax advice. Have a licensed tax accountant confirm the figures.',
-'ho.t':'Would it flip?',
-'ho.p':'Buy, repair and sell within a year, with every tax and fee counted. Same five houses, invented resale prices.',
+'ho.t':'What it must sell for',
+'ho.p':'The same five houses, bought, repaired and held for a year. Sell for less than the last figure and you lose money.',
 'ho.h1':'House',
-'ho.h2':'Total cost',
-'ho.h3':'Sells for',
-'ho.h4':'After tax',
+'ho.h2':'Asking price',
+'ho.h3':'All in, first year',
+'ho.h4':'Must sell above',
 'st.reset':'Reset this house'},ja:{
 'tw.t':'町の様子','tw.p':'物件がある地域の実際の写真です。町を選ぶと、その町の物件が表示されます。','tw.n':'写真は地域の様子で、販売中の物件ではありません。Wikimedia Commonsの写真を、表示のライセンスに基づき縮小して使用しています。','tw.c':'{n}件、{v}から','tw.by':'撮影:{b}',
 'l.agea':'{y}年頃',
@@ -287,7 +289,7 @@ const T={en:{
 'mk.p':'大阪周辺の各府県から1件ずつ選んだ実在の物件です。価格は所有者の希望額で、修繕費は含みません。',
 'mk.b':'{n}件すべてを見る',
 'ex.t':'費用をすべて計算した三つの例',
-'l.p':'{p}都府県、{s}の空き家バンクなどの公開サイトから集めた実在の物件{n}件。どの物件も、そのまま転売の試算ができます。',
+'l.p':'西日本{p}府県、{s}の空き家バンクなどの公開サイトから集めた実在の物件{n}件。どの物件も、そのまま転売の試算ができます。',
 're.q':'市町村、都道府県、物件番号',
 're.pref':'都道府県',
 're.warn':'すでに売れている場合があります。必ず公式の物件ページで確認してください。修繕費込みの総額は当サイトの概算で、売主が示した金額ではありません。',
@@ -298,8 +300,8 @@ const T={en:{
 'sr.t':'さらに探す',
 'n.homes':'探す','n.costs':'転売の費用','n.guide':'ガイド','n.fit':'診断','n.partner':'会社用画面',
 'cta':'空き家が自分に合うか診断する',
-'h.t':'安い家には、続きがある。','h.s':'修繕費、手数料、維持費まで含めて考える、日本の空き家。',
-'w.t':'最初の1年、本当の費用','w.p1':'空き家とは、住む人がいなくなった家のことです。家族が都市へ移ったり、持ち主が亡くなったりして、使われないまま残っています。不動産会社や自治体の「空き家バンク」を通じて、安く売り出されることもあります。','w.p2':'安い家には、古い配線、傷んだ屋根、駅からの遠さなど、たいてい理由があります。修繕費が物件価格を上回ることもあるため、総額で考えることが大切です。','w.src':'2023年時点の空き家は約900万戸。賃貸用の空室や別荘なども含みます(総務省統計局「住宅・土地統計調査」)。','w.b':'古民家の例:最初の1年にかかる費用','w.n':'架空の物件による概算です。手数料と税金は、有資格の専門家による確認が必要です。',
+'h.t':'安い家には、続きがある。','h.s':'修繕費、手数料、維持費まで含めて考える、西日本の空き家。',
+'w.t':'最初の1年、本当の費用','w.p1':'空き家とは、住む人がいなくなった家のことです。家族が都市へ移ったり、持ち主が亡くなったりして、使われないまま残っています。不動産会社や自治体の「空き家バンク」を通じて、安く売り出されることもあります。','w.p2':'安い家には、古い配線、傷んだ屋根、駅からの遠さなど、たいてい理由があります。修繕費が物件価格を上回ることもあるため、総額で考えることが大切です。','w.src':'2023年時点の空き家は約900万戸。賃貸用の空室や別荘なども含みます(総務省統計局「住宅・土地統計調査」)。','w.b':'古民家の例:最初の1年にかかる費用','w.n':'実在の物件です。修繕費、税金、維持費は概算で、有資格の専門家による確認が必要です。',
 's.t':'急がず、四つの段階で','s.1':'基本を知る','s.1p':'短い購入ガイドを読み、実在の物件情報を見てみます。','s.2':'費用を計算する','s.2p':'価格、修繕費、手数料、維持費をまとめて計算します。','s.3':'相性を診断する','s.3p':'5つの質問に答えると、率直な診断結果が出ます。','s.4':'有資格の専門家に相談する','s.4p':'同意いただいた場合、大阪のココリアルティに回答をお伝えします。内見、交渉、契約はココリアルティが担当します。',
 'f.t':'あなたに向いていますか','f.y':'向いているかもしれない方','f.y1':'自分で使うことが主な目的で、収入はあれば嬉しい程度。','f.y2':'物件価格とは別に、修繕費を現金で用意できる。','f.y3':'数週間ではなく、数か月単位で待てる。','f.y4':'現地で管理を任せられる人がいる、または費用を払って依頼できる。','f.n':'まだ早いかもしれない方','f.n1':'決まった時期に資金を回収する必要がある。','f.n2':'すぐに転売したい。地方の家は売れにくいことが多くあります。','f.n3':'購入すればビザが取れると期待している。日本の不動産を所有しても、在留資格は得られません。','f.n4':'費用の全額をローンでまかなう必要がある。',
 'r.t':'縁側に腰かけて、五つの質問を','r.p':'このサイトは情報提供と費用の試算を行います。内見、交渉、契約は、大阪の免許を持つココリアルティが担当し、提携業者による改修の手配もできます。',
@@ -354,7 +356,7 @@ const T={en:{
 
 
 
-'ft.ai':'物件例の写真はAIで生成した架空のもので、販売中の物件の写真ではありません。',
+'ft.ai':'建物の写真はAIで生成したもので、販売中の物件の写真ではありません。',
 'x.buy':'購入価格',
 'x.fix':'修繕費の目安',
 'x.cap':'架空の物件例(写真はAI生成)',
@@ -473,12 +475,12 @@ const T={en:{
 'r.long':'5年超',
 'r.see':'内訳を見る',
 'r.note':'個人による現金購入・売却を想定し、ローンは含みません。税務に関する助言ではありません。金額は税理士にご確認ください。',
-'ho.t':'転売して利益は出るのか',
-'ho.p':'1年以内に購入、修繕、売却した場合の試算です。税金と手数料をすべて含みます。売却価格は架空の数字です。',
+'ho.t':'いくらで売れば赤字にならないか',
+'ho.p':'同じ五つの物件を購入し、修繕して1年間保有した場合の試算です。右端の金額を下回ると赤字になります。',
 'ho.h1':'物件',
-'ho.h2':'総費用',
-'ho.h3':'売却価格',
-'ho.h4':'税引き後',
+'ho.h2':'販売価格',
+'ho.h3':'初年度の総費用',
+'ho.h4':'損益分岐の売却価格',
 'st.reset':'この物件の初期値に戻す',
 'l.q':'キーワード',
 'l.max':'購入+修繕の上限額',
@@ -502,12 +504,6 @@ const T={en:{
 'ru.t':'計算の根拠',
 'ru.p':'2026年12月25日に確認した内容です。'}};
 /* Longer content: one entry per language, same fallback rule. */
-const HOMES=[
-{id:'a',img:'nagano',rg:'chubu',cd:'heavy',price:2800000,lo:11000000,hi:17000000,y:1926,km:14,m2:168,land:620,vl:1900000,vb:900000,city:false,sale:15500000,en:['Farmhouse in the hills, Nagano',['Built long before the 1981 earthquake rules','Heavy snow load on the roof','Farmland attached, which needs its own permission']],ja:['長野県・山あいの古民家',['1981年の新耐震基準より前の建物','屋根への積雪の負担が大きい','農地付きのため、別途許可が必要']]},
-{id:'b',img:'hiroshima',rg:'chugoku',cd:'mid',price:1500000,lo:4000000,hi:6000000,y:1968,km:3.2,m2:92,land:140,vl:1600000,vb:600000,city:true,sale:9200000,en:['House above the harbour, Hiroshima',['Reached by steps, so no car access','May not be allowed to be rebuilt','Slope behind the house needs a landslide check']],ja:['広島県・港を見下ろす家',['階段の先にあり、車が入れない','再建築できない可能性がある','裏の斜面は土砂災害の確認が必要']]},
-{id:'c',img:'kyoto',rg:'kansai',cd:'mid',price:6800000,lo:5000000,hi:8000000,y:1935,km:.9,m2:110,land:95,vl:4200000,vb:1100000,city:true,sale:19800000,en:['Narrow townhouse, northern Kyoto',['Walls shared with the neighbours','Changes to the front may be restricted','Old wiring throughout']],ja:['京都府北部・間口の狭い町家',['隣家と壁が接している','外観の変更が制限される場合がある','配線が全体的に古い']]},
-{id:'d',img:'chiba',rg:'kanto',cd:'light',price:5900000,lo:1500000,hi:2500000,y:1984,km:2.1,m2:104,land:180,vl:4600000,vb:1900000,city:true,sale:10400000,en:['Family house near the coast, Chiba',['Past termite treatment, ask for records','Septic tank instead of town sewer']],ja:['千葉県・海に近い一戸建て',['過去にシロアリ駆除あり。記録を要確認','下水道ではなく浄化槽を使用']]},
-{id:'e',img:'akita',rg:'tohoku',cd:'heavy',price:5200000,lo:14000000,hi:22000000,y:1908,km:6,m2:215,land:900,vl:2400000,vb:1500000,city:false,sale:16000000,en:['Farmhouse by the rice fields, Akita',['Roof snow must be cleared all winter','A large timber house is costly to heat','Few buyers if you want to sell']],ja:['秋田県・田んぼに面した古民家',['冬の間、屋根の雪下ろしが必要','大きな木造家屋のため暖房費がかかる','売却時に買い手が少ない']]}];
 const G={path:{en:[
 ['Set a total budget','Decide what you can lose without trouble, then split it between price, repairs and several years of upkeep.'],
 ['Pick an area, then a house','Visit if you can. Check the hospital, shops, winter weather and how you would get there without a car.'],
@@ -580,11 +576,3 @@ ja:[
 const Q=[['where',['jp','tw','hk','sg','kr','my','th','id','ph','xx']],['budget',['b1','b2','b3','b4']],['goal',['holiday','rental','resale']],['time',['now','mid','later']],['fix',['none','some','lots']]];
 const CAP={b1:3e6,b2:8e6,b3:15e6,b4:1e12},STS=['new','talk','view','done'];
 const K0={scriv:100000,admin:150000,cont:15,ins:45000,up:15000,months:12,years:5,prep:200000,home:false};
-const LEADS=[
-{n:'Wei-Ling C.',m:'weiling@example.com',where:'tw',budget:'b3',goal:'holiday',time:'mid',fix:'some',st:'new',d:1},
-{n:'Marcus T.',m:'marcus@example.com',where:'sg',budget:'b4',goal:'rental',time:'mid',fix:'lots',st:'talk',d:3},
-{n:'Ji-woo P.',m:'jiwoo@example.com',where:'kr',budget:'b2',goal:'holiday',time:'later',fix:'some',st:'new',d:4},
-{n:'Kenji S.',m:'kenji@example.com',where:'jp',budget:'b2',goal:'resale',time:'now',fix:'lots',st:'view',d:6},
-{n:'Siti R.',m:'siti@example.com',where:'my',budget:'b3',goal:'rental',time:'later',fix:'none',st:'talk',d:9},
-{n:'Ka-Yan L.',m:'kayan@example.com',where:'hk',budget:'b4',goal:'holiday',time:'now',fix:'none',st:'done',d:15}];
-
