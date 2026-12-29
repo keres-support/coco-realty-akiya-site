@@ -1,7 +1,7 @@
 /* Leads page (#leads), for Coco Realty. Two lists:
    Houses: every figure comes from houses.js (real listings) and engine.js (costs). Nothing is typed in by hand.
    Buyers: starts empty and holds only people Coco Realty adds. No invented people.
-   Status, notes and buyers are saved in this browser only. They are never sent anywhere. */
+   Shown only after logging in. Status, notes, buyers and people are stored on the login server (auth.js). */
 Object.assign(T.en,{
 'd2.t':'Leads','d2.p':'Real houses for sale in western Japan, each with every cost worked out. Buyers who write to you go in the second list.',
 'd2.th':'Houses to buy','d2.tb':'Buyers',
@@ -19,7 +19,7 @@ Object.assign(T.en,{
 'd2.bp':'No buyers yet. When someone writes to you from the website, paste their message here.','d2.bpn':'Buyers: {n}',
 'd2.paste':'Paste the message','d2.read':'Read the message','d2.readok':'Read. Check the details, then add the buyer.','d2.readno':'Nothing was recognized. Fill in the details yourself.',
 'd2.name':'Name','d2.con':'Email or phone','d2.bud':'Total budget','d2.where':'Lives in','d2.time':'Timeline','d2.goal':'Goal','d2.unk':'Not said','d2.add':'Add buyer','d2.need':'Enter a name first.','d2.fits':'Houses that fit this budget: {n}','d2.del':'Delete','d2.delq':'Tap again to delete',
-'d2.priv':'Status, notes and buyers are saved only in this browser, on this device. Clearing your browser data deletes them, so download a copy now and then.','d2.ad':'Open the landing page for ads'});
+'d2.ad':'Open the landing page for ads'});
 Object.assign(T.ja,{
 'd2.t':'リード管理','d2.p':'西日本で販売中の実在の物件です。1件ごとに費用をすべて計算しています。お問い合わせのあった購入希望者は、二つ目の一覧に追加します。',
 'd2.th':'購入候補の物件','d2.tb':'購入希望者',
@@ -37,16 +37,14 @@ Object.assign(T.ja,{
 'd2.bp':'購入希望者はまだいません。サイトからメッセージが届いたら、ここに貼り付けてください。','d2.bpn':'{n}人',
 'd2.paste':'メッセージを貼り付ける','d2.read':'メッセージを読み取る','d2.readok':'読み取りました。内容を確認して追加してください。','d2.readno':'読み取れませんでした。手入力してください。',
 'd2.name':'お名前','d2.con':'メールまたは電話番号','d2.bud':'総予算','d2.where':'お住まい','d2.time':'購入時期','d2.goal':'目的','d2.unk':'未確認','d2.add':'追加する','d2.need':'お名前を入力してください。','d2.fits':'予算に合う物件 {n}件','d2.del':'削除','d2.delq':'もう一度押すと削除します',
-'d2.priv':'状況、メモ、購入希望者は、この端末のこのブラウザにのみ保存されます。ブラウザのデータを消去すると失われるため、ときどきダウンロードしてください。','d2.ad':'広告用ページを開く'});
+'d2.ad':'広告用ページを開く'});
 
-const HST=['new','check','view','offer','pass'],LK='coco-leads';
-let D={tab:'h',f:{pref:'',max:0,sort:'1',which:'full',st:''},n:12,h:{},b:[],open:{}},LC=null;
-try{const x=JSON.parse(localStorage.getItem(LK)||'{}');if(x&&typeof x.h==='object'&&x.h)D.h=x.h;if(Array.isArray(x.b))D.b=x.b.filter(p=>p&&p.id&&typeof p.n==='string')}catch{}
-const keepD=()=>{try{localStorage.setItem(LK,JSON.stringify({h:D.h,b:D.b}))}catch{}};
+const HST=['new','check','view','offer','pass'];
+let D={tab:'h',f:{pref:'',max:0,sort:'1',which:'full',st:''},n:12,h:{},b:[],people:null,open:{}},LC=null;
 /* One lead per real listing: the listing, its cost sheet, the resale price that breaks even, and the fee ceiling. */
 const leadCosts=()=>LC??=RL.map(h=>{const k=fromHome(guess(h)),r=calc(k);return{h,k,r,all:r.cash,be:breakEven(k),fee:feeOf(h.price),full:!!(h.m20&&h.y)}});
 const stOf=id=>HST.includes(D.h[id]?.st)?D.h[id].st:'new';
-const setH=(id,o)=>{D.h={...D.h,[id]:{...D.h[id],...o}};keepD()};
+const setH=(id,o)=>{D.h={...D.h,[id]:{...D.h[id],...o}};put('/house',{id,st:stOf(id),nt:D.h[id].nt||''})};
 function leadList(noSt){const f=D.f,by={1:l=>(l.h.y>=1982?0:1e12)+l.all,2:l=>l.all,3:l=>l.h.price,4:l=>-l.fee*1e3+l.all/1e6,5:l=>-(l.h.y||0)}[f.sort];
 return leadCosts().filter(l=>(f.which==='any'||l.full)&&inP(l.h,f.pref)&&(!f.max||l.all<=f.max)&&(noSt||!f.st||stOf(l.h.id)===f.st)).sort((a,b)=>by(a)-by(b)||a.all-b.all)}
 /* Every line of the cost sheet: [label, yen, where the figure comes from]. The three groups add up to r.cash. */
@@ -70,13 +68,15 @@ function rLeadList(){const r=leadList(),un=leadList(1);
 $('ld-sum').innerHTML=HST.map(s=>`<button data-st="${s}" aria-pressed="${D.f.st===s}"><b>${un.filter(l=>stOf(l.h.id)===s).length}</b>${t('hs.'+s)}</button>`).join('');
 $('ld-count').textContent=r.length?t('d2.n',{n:r.length})+' '+t('re.seen',{d:seen()}):t('d2.none');
 $('ld-list').innerHTML=r.slice(0,D.n).map(leadRow).join('');$('ld-more').hidden=r.length<=D.n;$('ld-more').textContent=t('d2.more',{n:Math.min(12,r.length-D.n)})}
-function rLeads(){const have=[...new Set(RL.map(h=>h.p))].map(p=>[p,prefN(p)]).sort((a,b)=>a[1].localeCompare(b[1],HTMLL[S.lang]));
-$('ld-tabs').innerHTML=[['h','d2.th'],['b','d2.tb']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${D.tab===k}">${t(l)} (${k==='h'?leadCosts().filter(x=>x.full).length:D.b.length})</button>`).join('');
-$('ld-h').hidden=D.tab!=='h';$('ld-b').hidden=D.tab!=='b';
+function rLeads(){if(!A.user){for(const i of['ld-list','b-list','pe-list','pe-out','ld-tabs','ld-sum'])$(i).innerHTML='';return}
+if(D.tab==='b'&&!isStaff()||D.tab==='p'&&!D.people)D.tab='h';$('ld-who').textContent=t('lo.as',{n:A.user.name});$('ld-priv').textContent=t(isStaff()?'d2.priv':'d2.privm');$('ld-ad').hidden=!isStaff();$('ld-p0').textContent=t(isStaff()?'d2.p':'d2.pm');
+const have=[...new Set(RL.map(h=>h.p))].map(p=>[p,prefN(p)]).sort((a,b)=>a[1].localeCompare(b[1],HTMLL[S.lang]));
+$('ld-tabs').innerHTML=[['h','d2.th'],...(isStaff()?[['b','d2.tb']]:[]),...(D.people?[['p','pe.t']]:[])].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${D.tab===k}">${t(l)} (${k==='h'?leadCosts().filter(x=>x.full).length:k==='p'?D.people.length:D.b.length})</button>`).join('');
+$('ld-h').hidden=D.tab!=='h';$('ld-b').hidden=D.tab!=='b';$('ld-p').hidden=D.tab!=='p';
 opts('ld-pref',[['',t('re.everyp')],['kansai',t('re.near')],...have],D.f.pref);opts('ld-sort',['1','2','3','4','5'].map(k=>[k,t('d2.o'+k)]),D.f.sort);opts('ld-which',[['full',t('d2.full')],['any',t('d2.any')]],D.f.which);
 if(document.activeElement!==$('ld-max'))$('ld-max').value=D.f.max?D.f.max.toLocaleString('en-US'):'';
 for(const [id,k] of [['b-budget','budget'],['b-where','where'],['b-time','time'],['b-goal','goal']]){const v=$(id).value;opts(id,[['',t('d2.unk')],...Q.find(q=>q[0]===k)[1].map(o=>[o,t(k+'.'+o)])],v)}
-rLeadList();rBuyers()}
+rLeadList();rBuyers();rPeople()}
 /* Reads the message the website prepares, in any of its three languages. */
 function readBuyer(src){const s=src.normalize('NFKC'),o={};
 for(const L1 of Object.keys(T)){const w=k=>(T[L1][k]??'').normalize('NFKC');for(const [k,vs] of Q){if(o[k]||!w('q.'+k))continue;const i=s.indexOf(w('q.'+k));if(i<0)continue;const line=s.slice(i+w('q.'+k).length).split('\n')[0];const hit=vs.filter(v=>w(k+'.'+v)&&line.includes(w(k+'.'+v))).sort((a,b)=>w(k+'.'+b).length-w(k+'.'+a).length)[0];if(hit)o[k]=hit}
@@ -97,7 +97,7 @@ $('ld-list').addEventListener('toggle',e=>{const d=e.target,id=d.dataset?.id;if(
 $('ld-list').onchange=e=>{const d=e.target.dataset;if(d.hs){setH(d.hs,{st:e.target.value});rLeadList();$('hs-'+d.hs)?.focus()}else if(d.hn)setH(d.hn,{nt:e.target.value})};
 document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=download);
 $('b-read').onclick=()=>{const o=readBuyer($('b-text').value),ok=Object.values(o).some(Boolean);if(o.n)$('b-n').value=o.n;if(o.m)$('b-m').value=o.m;for(const k of['budget','where','time','goal'])if(o[k])$('b-'+k).value=o[k];$('b-nt').value=o.nt||'';$('b-msg').textContent=t(ok?'d2.readok':'d2.readno')};
-$('b-form').onsubmit=e=>{e.preventDefault();const n=$('b-n').value.trim();if(!n){$('b-msg').textContent=t('d2.need');$('b-n').focus();return}
-D.b=[{id:'b'+Date.now().toString(36),n:n.slice(0,80),m:$('b-m').value.trim().slice(0,120),budget:$('b-budget').value,where:$('b-where').value,time:$('b-time').value,goal:$('b-goal').value,st:'new',nt:$('b-nt').value.trim().slice(0,300)},...D.b];keepD();$('b-form').reset();$('b-msg').textContent='';rLeads();$('b-n').focus()};
-$('b-list').onchange=e=>{const d=e.target.dataset,id=d.bs||d.bn;if(id){D.b=D.b.map(p=>p.id===id?{...p,[d.bs?'st':'nt']:e.target.value}:p);keepD()}};
-$('b-list').onclick=e=>{const d=e.target.dataset;if(d.fit){D.tab='h';D.f={pref:'',max:CAP[d.fit]>=1e12?0:CAP[d.fit],sort:'1',which:'full',st:''};D.n=12;rLeads();scrollTo(0,0)}else if(d.bd){if(d.sure){D.b=D.b.filter(p=>p.id!==d.bd);keepD();rLeads()}else{d.sure=1;e.target.textContent=t('d2.delq')}}}}
+$('b-form').onsubmit=async e=>{e.preventDefault();const n=$('b-n').value.trim();if(!n){$('b-msg').textContent=t('d2.need');$('b-n').focus();return}
+const p=await put('/buyer',{n,m:$('b-m').value,budget:$('b-budget').value,where:$('b-where').value,time:$('b-time').value,goal:$('b-goal').value,st:'new',nt:$('b-nt').value});if(!p){$('b-msg').textContent=$('ld-msg').textContent;return}D.b=[p,...D.b];$('b-form').reset();$('b-msg').textContent='';rLeads();$('b-n').focus()};
+$('b-list').onchange=e=>{const d=e.target.dataset,id=d.bs||d.bn;if(id){D.b=D.b.map(p=>p.id===id?{...p,[d.bs?'st':'nt']:e.target.value}:p);put('/buyer',{id,[d.bs?'st':'nt']:e.target.value})}};
+$('b-list').onclick=async e=>{const d=e.target.dataset;if(d.fit){D.tab='h';D.f={pref:'',max:CAP[d.fit]>=1e12?0:CAP[d.fit],sort:'1',which:'full',st:''};D.n=12;rLeads();scrollTo(0,0)}else if(d.bd){if(d.sure){if(await put('/buyer-delete',{id:d.bd})){D.b=D.b.filter(p=>p.id!==d.bd);rLeads()}}else{d.sure=1;e.target.textContent=t('d2.delq')}}}}
