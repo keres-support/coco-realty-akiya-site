@@ -13,12 +13,12 @@
 <meta property="og:image" content="https://keres-support.github.io/coco-realty-akiya-site/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@500;700&display=swap">
-<link rel="stylesheet" href="app.css?v=1229b">
+<link rel="stylesheet" href="app.css?v=1229d">
 </head>
 <body>
 <header class="top"><div class="in">
 <a class="logo" href="#home"><span class="v" lang="ja" aria-hidden="true">空き家</span><span class="bn">Coco Realty</span></a>
-<nav id="nav" aria-label="Main"><a href="#homes" data-i="n.homes">Homes</a><a href="#costs" data-i="n.costs">Costs</a><a href="#guide" data-i="n.guide">Guide</a><a href="#fit" data-i="n.fit">Fit quiz</a><a href="#services" data-i="n.sv"></a></nav>
+<nav id="nav" aria-label="Main"><a href="#homes" data-i="n.homes">Homes</a><a href="#costs" data-i="n.costs">Costs</a><a href="#guide" data-i="n.guide">Guide</a><a href="#fit" data-i="n.fit">Fit quiz</a><a href="#services" data-i="n.sv"></a><a href="#login" id="n-login"></a></nav>
 <div class="lang" id="lang" role="group" aria-label="Language / 言語"></div>
 </div></header>
 
@@ -110,7 +110,7 @@
 <h2 class="h2s" data-i="iv.f"></h2><p class="sm mute" style="margin-top:10px" data-i="d2.best"></p><ul id="iv-free"></ul>
 <div class="ivl"><div><h2 class="h2s" data-iv="iv.l"></h2><p class="mute" data-i="iv.lp"></p><button class="btn" data-svp="member" data-i="iv.j"></button></div><ul id="iv-lock"></ul></div>
 <h2 class="h2s" data-i="iv.g"></h2><ul class="lst t" style="margin-top:22px"><li><h3 data-i="iv.1"></h3><p class="mute" data-i="iv.1p"></p></li><li><h3 data-i="iv.2"></h3><p class="mute" data-i="iv.2p"></p></li><li><h3 data-i="iv.3"></h3><p class="mute" data-i="iv.3p"></p></li></ul>
-<p class="sm mute" style="max-width:75ch" data-i="iv.n"></p></div></section>
+<p class="sm mute" style="max-width:75ch" data-i="iv.n"></p><p style="margin-top:14px"><span data-i="lo.have"></span> <a class="lk" href="#login" data-i="n.login"></a></p></div></section>
 
 <section id="v-owners" hidden><div class="in pg">
 <div class="ttl"><h1 tabindex="-1" data-i="ow.t"></h1><p class="mute" data-i="ow.p"></p></div>
@@ -122,9 +122,14 @@
 <p class="sm mute" data-i="ow.note"></p><div><button class="btn" data-i="sv.go"></button></div><div class="svo" id="ow-out"></div></form></div></section>
 
 <section id="v-leads" hidden><div class="in pg">
-<div class="ttl"><h1 tabindex="-1" data-i="d2.t">Leads</h1><p class="mute" data-i="d2.p"></p></div>
+<div class="ttl"><h1 tabindex="-1" data-i="d2.t">Leads</h1><p class="mute" id="ld-p0"></p></div>
+<div class="who"><p id="ld-who"></p><button class="lk" id="ld-out" data-i="lo.out"></button></div><p class="err" id="ld-msg" role="alert"></p>
 <div class="tabs3" id="ld-tabs" role="group" aria-label="Leads"></div>
 <div id="ld-h">
+<details id="oh-box" hidden><summary data-i="oh.t"></summary><form id="oh-form" class="bf" novalidate><p class="mute w" data-i="oh.p"></p>
+<div class="fld"><label for="oh-p" data-i="re.pref"></label><select id="oh-p"></select></div><div class="fld"><label for="oh-town" data-i="oh.town"></label><input id="oh-town" autocomplete="off" maxlength="60"></div><div class="fld"><label for="oh-price" data-i="oh.price"></label><input id="oh-price" autocomplete="off" inputmode="numeric"></div><div class="fld"><label for="oh-m2" data-i="oh.m2"></label><input id="oh-m2" autocomplete="off" inputmode="decimal"></div><div class="fld"><label for="oh-land" data-i="oh.land"></label><input id="oh-land" autocomplete="off" inputmode="decimal"></div><div class="fld"><label for="oh-y" data-i="oh.y"></label><input id="oh-y" autocomplete="off" inputmode="numeric" maxlength="4"></div><div class="fld"><label for="oh-ly" data-i="oh.ly"></label><input id="oh-ly" autocomplete="off" maxlength="20"></div><div class="fld"><label for="oh-url" data-i="oh.url"></label><input id="oh-url" autocomplete="off" type="url" maxlength="300"></div>
+<div class="fld w"><label for="oh-about" data-i="oh.about"></label><textarea id="oh-about" rows="3" maxlength="600"></textarea></div><label class="ck w" for="oh-sh"><input type="checkbox" id="oh-sh"><span data-i="oh.sh"></span></label>
+<div class="w"><p class="err" id="oh-msg" role="alert"></p><button class="btn" id="oh-go"></button> <button type="button" class="lk" id="oh-no" data-i="oh.no" hidden></button></div></form></details>
 <div class="cnt st5" id="ld-sum"></div>
 <div class="filt f5"><div class="fld"><label for="ld-which" data-i="d2.which"></label><select id="ld-which"></select></div><div class="fld"><label for="ld-pref" data-i="re.pref">Prefecture</label><select id="ld-pref"></select></div><div class="fld"><label for="ld-max" data-i="d2.max"></label><input id="ld-max" inputmode="numeric" placeholder="¥" autocomplete="off"></div><div class="fld"><label for="ld-sort" data-i="l.sort">Sort by</label><select id="ld-sort"></select></div><button class="lk" id="ld-reset" data-i="l.reset">Clear filters</button></div>
 <div class="lc"><p id="ld-count" role="status"></p><button class="lk" data-dl data-i="d2.dl"></button><p class="sm mute" data-i="d2.best"></p></div>
@@ -136,8 +141,20 @@
 <div class="fld w"><label for="b-nt" data-i="d2.note"></label><input id="b-nt" maxlength="300" autocomplete="off"></div>
 <div class="w"><p id="b-msg" role="status"></p><button class="btn" data-i="d2.add"></button></div></form>
 <div class="lc"><p id="b-count" role="status"></p><button class="lk" data-dl data-i="d2.dl"></button></div><ul id="b-list"></ul></div>
-<p class="sm mute" style="margin-top:34px;max-width:70ch" data-i="d2.priv"></p><p><a class="lk" href="#start" data-i="d2.ad"></a></p>
+<div id="ld-p" hidden><p class="mute" style="max-width:70ch;margin-bottom:22px" data-i="pe.p"></p>
+<form id="pe-form" class="bf" novalidate><div class="fld"><label for="pe-n" data-i="pe.n"></label><input id="pe-n" maxlength="80" autocomplete="off"></div><div class="fld"><label for="pe-m" data-i="lo.e"></label><input id="pe-m" type="email" maxlength="120" autocomplete="off"></div>
+<div class="fld"><label for="pe-r" data-i="pe.r"></label><select id="pe-r"></select></div><div class="fld" id="pe-uw" hidden><label for="pe-u" data-i="pe.u"></label><input id="pe-u" type="date" aria-describedby="pe-uh"><small class="mute" id="pe-uh" data-i="pe.uh"></small></div>
+<div class="w"><p class="err" id="pe-msg" role="alert"></p><button class="btn" data-i="pe.add"></button></div></form><div id="pe-out"></div><ul id="pe-list"></ul></div>
+<p class="sm mute" style="margin-top:34px;max-width:70ch" id="ld-priv"></p><p id="ld-ad"><a class="lk" href="#start" data-i="d2.ad"></a></p>
 </div></section>
+
+<section id="v-login" hidden><div class="in pg logn"><form class="frm" id="lo-form" novalidate>
+<div><h1 tabindex="-1" id="lo-h"></h1><p class="mute" id="lo-p" style="margin-top:10px"></p></div>
+<div class="fld"><label for="lo-e" data-i="lo.e"></label><input id="lo-e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120"></div>
+<div class="fld"><label for="lo-pw" id="lo-pl"></label><input id="lo-pw" type="password" autocomplete="current-password" maxlength="200" aria-describedby="lo-hint"><small class="mute" id="lo-hint" data-i="lo.hint"></small></div>
+<label class="ck" for="lo-show"><input type="checkbox" id="lo-show"><span data-i="lo.show"></span></label>
+<p class="err" id="lo-msg" role="alert"></p><div><button class="btn" id="lo-go"></button></div>
+<div id="lo-alt" class="sm mute"><p data-i="lo.forgot"></p><p><a class="lk" href="#investors" data-i="lo.inv"></a></p></div></form></div></section>
 
 <section id="v-start" hidden>
 <div class="lp night"><div class="ph"><img src="img/kyoto.jpg" alt=""></div><div class="tx"><h1 tabindex="-1" data-i="z.t">Tell us your budget. See five akiya now.</h1><p data-i="z.p">Real houses in Osaka and nearby prefectures, with repairs counted in. No sign-up.</p><div><p class="q" id="z-q" data-i="z.q">Your total budget, repairs included</p><div class="bud" id="z-bud" role="group" aria-labelledby="z-q"></div></div></div></div>
@@ -150,16 +167,17 @@
 <footer><div class="in">
 <div><div class="big bn">Coco Realty</div><p class="mute" style="margin-top:18px" data-i="ft.p">This is a demo. Quiz details stay on this page unless you choose to send them. Listings you paste and web searches are handled by Claude.</p></div>
 <div><h3 aria-level="2" data-i="ft.a">Company</h3><p class="mute" data-i="ft.a1">Coco Realty Co., Ltd., Dojima, Kita-ku, Osaka</p><p class="mute" data-i="ft.a2">Osaka Prefectural Governor License (2) No. 0062628</p></div>
-<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p><p><a href="#owners" data-i="ft.ow"></a></p></div>
-<details class="sm priv"><summary data-i="ft.c2">Privacy</summary><p data-i="ft.pv">This site has no accounts, tracking or advertising cookies. Your language and any houses you save stay in your own browser. It is hosted by GitHub and loads its lettering from Google, so both can see your IP address, as any web host can. If you choose to contact Coco Realty, the message goes through WhatsApp or your own email.</p></details>
+<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p><p><a href="#owners" data-i="ft.ow"></a></p><p><a href="#login" id="f-login"></a></p></div>
+<details class="sm priv"><summary data-i="ft.c2">Privacy</summary><p data-i="ft.pv">You can browse this site without an account, and it has no tracking or advertising cookies. Your language and any houses you save stay in your own browser. It is hosted by GitHub and loads its lettering from Google, so both can see your IP address, as any web host can. If you send a message from this site, your name, contact details and message are emailed to Coco Realty and Keres AI and kept in a private buyers list. You can use WhatsApp or your own email instead, and Coco Realty may add you to the same list. If you have a login, your name, email and notes are stored too. That list and the logins are on a server that Keres AI runs at Cloudflare. To see or delete your details, write to Coco Realty.</p></details>
 <p class="sm fine"><span data-i="ft.d">Figures are estimates for education, not legal, tax or investment advice. No returns are promised. Owning property in Japan does not grant a visa.</span> <span data-i="ft.ai">Pictures of houses are AI-generated and do not show the houses for sale.</span></p>
 </div></footer>
-<script src="content.js?v=1229b"></script>
-<script src="zh.js?v=1229b"></script>
-<script src="houses.js?v=1229b"></script>
-<script src="engine.js?v=1229b"></script>
-<script src="leads.js?v=1229b"></script>
-<script src="services.js?v=1229b"></script>
-<script src="app.js?v=1229b"></script>
+<script src="content.js?v=1229d"></script>
+<script src="zh.js?v=1229d"></script>
+<script src="houses.js?v=1229d"></script>
+<script src="engine.js?v=1229d"></script>
+<script src="leads.js?v=1229d"></script>
+<script src="services.js?v=1229d"></script>
+<script src="auth.js?v=1229d"></script>
+<script src="app.js?v=1229d"></script>
 </body>
 </html>

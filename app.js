@@ -1,5 +1,5 @@
 /* Coco Realty akiya demo: state, drawing and events. Words, homes and numbers live in content.js. */
-const $=i=>document.getElementById(i),VIEWS=['home','homes','costs','guide','fit','services','owners','investors','leads','start'];
+const $=i=>document.getElementById(i),VIEWS=['home','homes','costs','guide','fit','services','owners','investors','leads','login','start'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('[data-i]').forEach(e=>T.en[e.dataset.i]??=e.textContent);
 /* The live web search runs only inside Claude. On a normal web address that tab is left out and the footer says so plainly. */
@@ -29,7 +29,7 @@ const guess=h=>({...h,land:h.land||0,m2:h.m2||0,vl:h.vl||Math.round(h.price*.5/1
 const KANSAI=['osaka','kyoto','hyogo','nara','wakayama','shiga'];
 /* Five real houses for the worked examples: the cheapest with size and age stated near Osaka, plus a second one in Osaka. */
 const HOMES=(()=>{const f=p=>RL.filter(h=>h.p===p&&!h.miss.length).sort((a,b)=>a.price-b.price);return[...['osaka','kyoto','nara','wakayama'].map(p=>f(p)[0]),f('osaka')[1]].filter(Boolean).map(h=>guess(h))})();
-const allHomes=()=>[...HOMES,...S.mine],realBy=id=>{const h=RL.find(x=>x.id===id);return h&&guess(h)},homeBy=id=>allHomes().find(h=>h.id===id)||realBy(id),nameOf=h=>(cjk()?h.nj||h.n:h.n||h.nj)||t('k.own');
+const allHomes=()=>[...HOMES,...S.mine],realBy=id=>{const h=RL.find(x=>x.id===id);return h&&guess(h)},homeBy=id=>allHomes().find(h=>h.id===id)||realBy(id)||ownBy(id),nameOf=h=>(cjk()?h.nj||h.n:h.n||h.nj)||t('k.own');
 const pl=v=>`<span class="${v<0?'neg':'pos'}">${t(v<0?'loss':'profit',{v:yen(Math.abs(v))})}</span>`;
 const place=h=>cjk()?h.mj:h.me;
 
@@ -62,7 +62,9 @@ const inP=(h,p)=>!p||(p==='kansai'?KANSAI.includes(h.p):h.p===p);
 const waLink=m=>`https://wa.me/${AGENT.whatsapp}?text=${encodeURIComponent(m)}`,emLink=m=>`mailto:${AGENT.email}?subject=${encodeURIComponent(t('c.sub'))}&body=${encodeURIComponent(m)}`;
 const houseMsg=h=>[t('c.hq'),`${cjk()?PJ[h.p][2]:nameOf(h)+', '}${h.mj} ${h.d}, No. ${h.no}`,yen(h.price),h.url].join('\n');
 const leadMsg=l=>[t('c.hl'),...Q.map(([k])=>`${t('q.'+k)} ${t(k+'.'+l[k])}`),`${t('m.name')}: ${l.n}`,`${t('m.mail')}: ${l.m}`].join('\n');
-const send=m=>`<a class="btn" href="${esc(waLink(m))}" target="_blank" rel="noopener noreferrer">${t('c.wa')}</a><a class="btn line" href="${esc(emLink(m))}" target="_blank" rel="noopener noreferrer">${t('c.em')}</a>`;
+/* kind: this message can go straight to Coco Realty through the login server. Without it, only WhatsApp and email. */
+const SENT={},SRCM={quiz:()=>S.lead,sv:()=>V.who,ow:()=>V.owho};
+const send=(m,kind)=>kind&&SENT[kind]===SRCM[kind]()?`<p class="okm" role="status" tabindex="-1">${t('nw.ok')}</p>`:(kind?`<button class="btn" data-now="${kind}">${t('nw.go')}</button>`:'')+`<a class="btn${kind?' line':''}" href="${esc(waLink(m))}" target="_blank" rel="noopener noreferrer">${t('c.wa')}</a><a class="btn line" href="${esc(emLink(m))}" target="_blank" rel="noopener noreferrer">${t('c.em')}</a>`+(kind?`<p class="sm mute nwp">${t('nw.p')}</p><p class="err nwp" data-nerr role="alert"></p>`:'');
 function pick(skip){const f=S.rf,q=f.q.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);return RL.filter((h,i)=>(skip||inP(h,f.pref))&&(!f.max||h.price<=f.max)&&(!f.y||(f.y==='old'?h.y&&h.y<1950:h.y>=+f.y))&&q.every(w=>hay[i].includes(w)))}
 function rReal(){const f=S.rf,inPref={};for(const h of pick(1))inPref[h.p]=(inPref[h.p]||0)+1;
 const by={1:h=>h.price,2:est,3:h=>-(h.y||0),4:h=>h.y||9999,5:h=>-h.land0,6:h=>-h.price}[f.sort],r=pick().sort((a,b)=>by(a)-by(b)),have=[...new Set(RL.map(h=>h.p))].map(p=>[p,prefN(p)]).sort((a,b)=>a[1].localeCompare(b[1],HTMLL[S.lang]));
@@ -131,7 +133,7 @@ if(k==='city'||k==='home')return `<label class="l ck2" for="k-${k}"><span>${lab}
 if(k==='cd')return `<div class="l"><label for="k-cd">${lab}${hint}</label><div><select id="k-cd">${['light','mid','heavy'].map(c=>`<option value="${c}"${c===S.k.cd?' selected':''}>${t('cd.'+c)}</option>`).join('')}</select></div></div>`;
 const u=k==='cont'?'%':PLAIN.includes(k)||k==='cur'?'':'¥';
 return `<div class="l"><label for="k-${k}">${lab}${hint}${AUTO.includes(k)?`<small class="au" id="a-${k}"></small>`:''}</label><div data-u="${u}"><input id="k-${k}" ${k==='cur'?'maxlength="3"':`inputmode="${k==='rate'?'decimal':'numeric'}"`} autocomplete="off" value="${esc(inputV(k))}"></div></div>`};
-$('led').innerHTML=`<div class="fld"><label for="k-load">${t('k.load')}</label><select id="k-load">${custom?`<option value="">${t('k.own')}</option>`:''}${re?`<option value="${re.id}" selected>${esc(nameOf(re))}</option>`:''}${allHomes().map(h=>`<option value="${esc(h.id)}"${h.id===S.k.id?' selected':''}>${esc(nameOf(h))}</option>`).join('')}</select></div>${src?.real?`<div class="nb"><p>${t('nb.a',{v:yen(src.price),s:esc(SRC[src.s][cjk()?1:0]),d:seen()})}</p><p>${src.miss.length?t('nb.b',{l:src.miss.map(m=>t('nb.'+m,{v:m==='m2'?src.m2:src.land})).join(cjk()?'、':', ')}):''} ${t('nb.c')}</p><a class="lk" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${t(src.direct?'re.open':'re.list')}</a><a class="lk" href="${esc(waLink(houseMsg(src)))}" target="_blank" rel="noopener noreferrer">${t('c.ask')}</a><button type="button" class="lk" data-check="${src.id}">${t('sv.row')}</button></div>`:''}${SEC().map(([s,ks])=>`<h2>${t('k.s.'+s)}</h2>${ks.map(row).join('')}`).join('')}<button class="lk" id="k-reset" style="margin-top:14px">${t('st.reset')}</button>`;
+$('led').innerHTML=`<div class="fld"><label for="k-load">${t('k.load')}</label><select id="k-load">${custom?`<option value="">${t('k.own')}</option>`:''}${re?`<option value="${re.id}" selected>${esc(nameOf(re))}</option>`:''}${allHomes().map(h=>`<option value="${esc(h.id)}"${h.id===S.k.id?' selected':''}>${esc(nameOf(h))}</option>`).join('')}</select></div>${src?.real?`<div class="nb">${src.own?`<p>${t('oh.nb')}</p>`:`<p>${t('nb.a',{v:yen(src.price),s:esc(SRC[src.s][cjk()?1:0]),d:seen()})}</p>`}<p>${src.miss.length?t('nb.b',{l:src.miss.map(m=>t('nb.'+m,{v:m==='m2'?src.m2:src.land})).join(cjk()?'、':', ')}):''} ${t('nb.c')}</p>${src.url?`<a class="lk" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${t(src.direct?'re.open':'re.list')}</a>`:''}${src.own?'':`<a class="lk" href="${esc(waLink(houseMsg(src)))}" target="_blank" rel="noopener noreferrer">${t('c.ask')}</a><button type="button" class="lk" data-check="${src.id}">${t('sv.row')}</button>`}</div>`:''}${SEC().map(([s,ks])=>`<h2>${t('k.s.'+s)}</h2>${ks.map(row).join('')}`).join('')}<button class="lk" id="k-reset" style="margin-top:14px">${t('st.reset')}</button>`;
 $('rules').innerHTML=L(RULES).map(([a,b,u,n])=>`<li><h3>${a}</h3><div><p>${b}</p>${u?`<a class="sm" href="${u}" target="_blank" rel="noopener">${n}</a>`:''}</div></li>`).join('');rAuto()}
 function rAuto(){for(const k of AUTO){const el=$('k-'+k),a=$('a-'+k);if(!el)continue;const on=S.k.ov[k]!==undefined;if(document.activeElement!==el)el.value=fmt(R[k]);a.innerHTML=on?`<button type="button" class="undo" data-auto="${k}">${t('h.back')}</button>`:t('h.auto')}}
 function rRes(){const k=S.k;R=calc(k);rAuto();const keep=S.mode==='keep',need=!keep&&!k.sale,be=keep?0:breakEven(k),big=keep?R.keep:R.profit;
@@ -151,7 +153,7 @@ $('faq').innerHTML=L(G.faq).map(([a,b,c],i)=>`<details${i?'':' open'}><summary>$
 function verdict(q){const warn={budget:q.budget==='b1',goal:q.goal!=='holiday',time:q.time==='now',fix:q.fix==='none'},n=Object.values(warn).filter(Boolean).length+(q.budget==='b1'&&q.fix==='none'?1:0)+(q.goal==='resale'?1:0);return{warn,k:n<=1?'good':n===2?'mid':'slow'}}
 function rQuiz(focus){const el=$('quiz'),q=S.q,s=S.step;let h='';
 if(s<5){const [k,o]=Q[s];h=`<span class="mute">${t('q.step',{n:s+1})}</span><h1 tabindex="-1">${t('q.'+k)}</h1><div class="opts${o.length>5?' many':''}">${o.map(v=>`<button data-a="${v}" aria-pressed="${q[k]===v}">${t(k+'.'+v)}</button>`).join('')}</div>${s?`<div><button class="lk" data-back>${t('q.back')}</button></div>`:''}`}
-else if(S.sent){h=`<h1 tabindex="-1">${t('d.t')}</h1><p class="mute">${t('d.p')}</p><div class="row">${send(leadMsg(S.lead))}</div><div><button class="lk" data-again>${t('v.again')}</button></div>`}
+else if(S.sent){h=`<h1 tabindex="-1">${t('d.t')}</h1><p class="mute">${t('d.p')}</p><div class="row">${send(leadMsg(S.lead),'quiz')}</div><div><button class="lk" data-again>${t('v.again')}</button></div>`}
 else{const v=verdict(q),y={budget:'y.'+q.budget,goal:'y.'+q.goal,time:'y.'+q.time,fix:'y.'+q.fix};
 const all=RL.map(guess).filter(x=>est(x)<=CAP[q.budget]&&!(q.fix==='none'&&x.cd!=='light')&&!(q.fix==='some'&&x.cd==='heavy')).sort((a,b)=>a.miss.length-b.miss.length||est(b)-est(a)),m=[];for(const x of all)if(m.length<3&&!m.some(z=>z.p===x.p))m.push(x);
 h=`<h1 tabindex="-1">${t('v.'+v.k)}</h1><ul class="vd">${Object.keys(y).map(k=>`<li class="${v.warn[k]?'warn':''}">${t(y[k])}</li>`).join('')}</ul>
@@ -173,9 +175,10 @@ if(!S.zb){$('z-out').innerHTML='';return}
 const f=fits(S.zb),b=t('budget.'+S.zb).replace(/^[UO]/,c=>c.toLowerCase()),n=S.zo||0,p=f.all.slice(n,n+5),msg=[t('z.msg',{b}),...p.map((h,i)=>`${i+1}. ${cjk()?PJ[h.p][2]:nameOf(h)+', '}${h.mj} ${h.d}, No. ${h.no}, ${yen(h.price)}\n${h.url}`)].join('\n');
 $('z-out').innerHTML=`<div class="zr"><h2 tabindex="-1" id="z-h">${f.low?t('z.r2'):p.length<5?t('z.few',{n:p.length,b}):t('z.r',{b})}</h2>${f.low?`<p class="mute">${t('z.low')}</p>`:''}<ul>${p.map(h=>`<li><div><h3>${rn(h)}</h3><p class="mute sm">${esc((cjk()?[prefN(h.p)]:[]).concat(facts(h)).join(cjk()?'、':', ').replace(', Floor',', floor'))}</p></div><dl><div><dt>${t('x.buy')}</dt><dd>${yen(h.price)}</dd></div><div><dt>${t('re.all')}</dt><dd>${yen(est(h))}</dd></div></dl><a class="lk" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${t(h.direct?'re.open':'re.list')}</a></li>`).join('')}</ul>${f.all.length>5?`<button class="lk" id="z-more">${t('z.more')}</button>`:''}<div class="za"><h2>${t('z.ask')}</h2><p>${t('z.askp')}</p><div class="row">${send(msg)}</div><p class="sm">${t('z.note',{d:seen()})}</p></div></div>`}
 
-function rAll(){rText();rHome();rMkt();rTowns();rReal();rFlips();rHomes();rSrc();rPaste();rWeb();rLed();rRes();rGuide();rQuiz();rLeads();rServices();rStart()}
-function route(first){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);
-document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function rAll(){rText();rHome();rMkt();rTowns();rReal();rFlips();rHomes();rSrc();rPaste();rWeb();rLed();rRes();rGuide();rQuiz();rLeads();rServices();rStart();rNavA();rLogin()}
+function route(first){let v=location.hash.slice(1);const inv=v.match(/^setup=([\w-]{43})$/);if(inv){v='login';if(A.inv!==inv[1])openInvite(inv[1])}else if(A.inv){A.inv='';A.info=null;A.msg='';$('lo-e').value='';rLogin()}
+if(v==='leads'&&A.user&&Date.now()-A.at>5e3)load().catch(()=>{});if(v==='leads'&&!A.user)v='login';if(!VIEWS.includes(v))v='home';if(v==='login'&&A.user&&!inv){location.replace('#leads');return}VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);
+document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+v||(v==='login'&&a.id==='n-login')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.body.classList.toggle('oncalc',v==='costs');document.body.classList.toggle('onstart',v==='start');
 if(first!==true){scrollTo(0,0);$('v-'+v).querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
 
@@ -216,6 +219,6 @@ $('quiz').oninput=e=>{const i=e.target.id;if(i==='m-n')S.form.n=e.target.value;i
 $('quiz').onsubmit=e=>{e.preventDefault();const f=S.form,bad=[!f.n.trim(),!/^\S+@\S+\.\S+$/.test(f.m.trim()),!f.ok],ids=['m-n','m-m','m-ok'];bad.forEach((b,i)=>{$('e'+(i+1)).textContent=b?t('m.e'+(i+1)):'';$(ids[i]).setAttribute('aria-invalid',b)});
 const first=bad.indexOf(true);if(first>=0){$(ids[first]).focus();return}
 S.lead={n:f.n.trim(),m:f.m.trim(),...S.q};S.form={n:'',m:'',ok:false};S.sent=true;rQuiz(1)};
-startLeads();startServices();
+startLeads();startServices();startAuth();startSend();if(A.tok)load().then(()=>{if(['#leads','#login'].includes(location.hash))route()}).catch(e=>{if(['login','ended'].includes(e.message)){A.tok='';keepA();A.msg=ERR[e.message];rLogin()}else if(location.hash==='#leads'){A.msg='lo.net';rLogin()}});
 window.claude?.hot?.snapshot(()=>S)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

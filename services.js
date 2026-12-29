@@ -9,7 +9,7 @@ Object.assign(T.en,{
 'sv.3':'Buying help','sv.3p':'One person with you from first question to keys: talking to the seller or the town, arranging an interpreter, the contract, the payment and the paperwork for overseas buyers.',
 'sv.4':'Care after you buy','sv.4p':'Regular visits while you are away: airing the rooms, checking for leaks, clearing the post and garden, and photos after each visit.',
 'sv.free':'Free','sv.price':'Price confirmed before you agree','sv.pick':'Ask for this',
-'sv.f':'Tell us what you need','sv.fp':'Your message opens in WhatsApp or email, ready to send.','sv.want':'I would like','sv.house':'House','sv.hh':'A link, a listing number or a town. Leave it empty if you have not chosen one.','sv.mail':'Email or phone','sv.go':'Prepare my message',
+'sv.f':'Tell us what you need','sv.fp':'You can check the message before you send it.','sv.want':'I would like','sv.house':'House','sv.hh':'A link, a listing number or a town. Leave it empty if you have not chosen one.','sv.mail':'Email or phone','sv.go':'Prepare my message',
 'sv.e1':'Choose at least one service.','sv.e2':'Enter your name.','sv.e3':'Enter an email address or phone number.','sv.done':'Your message is ready.','sv.donep':'Choose how to send it. You can edit it first.',
 'sv.hi':'Hello Coco Realty, I would like some help with a house.','sv.sheet':'Cost sheet (estimates)',
 'sv.note':'These services are being set up. Coco Realty tells you first whether it can cover the area and what it costs. If you buy, the agent fee is separate and has a legal limit.',
@@ -27,7 +27,7 @@ Object.assign(T.ja,{
 'sv.3':'購入サポート','sv.3p':'最初のご相談から鍵の受け取りまで、売主や自治体とのやり取り、通訳の手配、契約、支払い、海外在住者に必要な手続きをお手伝いします。',
 'sv.4':'購入後の管理','sv.4p':'ご不在の間、定期的に訪問します。換気、雨漏りの確認、郵便物と庭の手入れを行い、毎回写真でご報告します。',
 'sv.free':'無料','sv.price':'料金は事前にご案内します','sv.pick':'相談する',
-'sv.f':'ご希望をお聞かせください','sv.fp':'WhatsAppかメールで、送信できる状態のメッセージが開きます。','sv.want':'希望するサービス','sv.house':'物件','sv.hh':'リンク、物件番号、または町名。まだ決まっていない場合は空欄で構いません。','sv.mail':'メールまたは電話番号','sv.go':'メッセージを作成する',
+'sv.f':'ご希望をお聞かせください','sv.fp':'送信する前に、メッセージの内容を確認できます。','sv.want':'希望するサービス','sv.house':'物件','sv.hh':'リンク、物件番号、または町名。まだ決まっていない場合は空欄で構いません。','sv.mail':'メールまたは電話番号','sv.go':'メッセージを作成する',
 'sv.e1':'サービスを一つ以上選んでください。','sv.e2':'お名前を入力してください。','sv.e3':'メールアドレスか電話番号を入力してください。','sv.done':'メッセージができました。','sv.donep':'送信方法を選んでください。送信前に編集できます。',
 'sv.hi':'ココリアルティ様、物件についてお手伝いをお願いしたいです。','sv.sheet':'費用明細(概算)',
 'sv.note':'これらのサービスは準備中です。対応できる地域と料金は、お申し込みの前にココリアルティからご案内します。ご購入の際の仲介手数料は別途で、法律で上限が定められています。',
@@ -45,7 +45,7 @@ Object.assign(T.zh,{
 'sv.3':'購屋協助','sv.3p':'從第一個問題到拿到鑰匙：與屋主或當地政府溝通、安排口譯、合約、付款，以及海外買家所需的手續。',
 'sv.4':'購屋後管理','sv.4p':'您不在時定期前往：通風、檢查漏水、整理信件與庭院，每次附上照片。',
 'sv.free':'免費','sv.price':'同意之前會先確認價格','sv.pick':'詢問這項服務',
-'sv.f':'告訴我們您的需求','sv.fp':'訊息會在WhatsApp或電子郵件中開啟，隨時可以傳送。','sv.want':'我需要','sv.house':'房屋','sv.hh':'連結、物件編號或城鎮名稱。尚未決定可留空。','sv.mail':'電子郵件或電話','sv.go':'準備訊息',
+'sv.f':'告訴我們您的需求','sv.fp':'傳送之前，您可以先確認訊息內容。','sv.want':'我需要','sv.house':'房屋','sv.hh':'連結、物件編號或城鎮名稱。尚未決定可留空。','sv.mail':'電子郵件或電話','sv.go':'準備訊息',
 'sv.e1':'請至少選擇一項服務。','sv.e2':'請輸入姓名。','sv.e3':'請輸入電子郵件或電話號碼。','sv.done':'訊息已準備好。','sv.donep':'請選擇傳送方式。傳送前可以修改。',
 'sv.hi':'Coco Realty您好，我想請您協助處理一間房屋。','sv.sheet':'費用明細（估算）',
 'sv.note':'這些服務正在籌備中。Coco Realty會先告知能否服務該地區以及費用。若您購買，仲介費另計，且有法定上限。',
@@ -83,9 +83,9 @@ const houseLine=h=>`${cjk()?PJ[h.p][2]:nameOf(h)+', '}${h.mj}${h.d?' '+h.d:''}, 
 /* The cost sheet as plain text, from the same calculation as the Leads page. */
 const sheetText=h=>{const k=fromHome(guess(h)),r=calc(k);return[t('sv.sheet'),...[['k.price',h.price],['r.buy',r.buy],['r.reno',r.reno],['d2.g3',r.hold],['ho.h3',r.cash],['ho.h4',breakEven(k)]].map(([a,v])=>`- ${t(a)}: ${yen(v)}`),h.miss.length?t('d2.assume',{l:h.miss.map(x=>t('d2.a'+x)).join(cjk()?'、':', ')}):''].filter(Boolean).join('\n')};
 const FREE=3;
-/* Public preview of the paid list. The rest is only counted here, but the raw listings are still in houses.js:
-   a real lock needs a login and a server. */
-function rInvest(){const all=leadCosts().filter(l=>l.full).sort((a,b)=>((a.h.y>=1982?0:1e12)+a.all)-((b.h.y>=1982?0:1e12)+b.all)),n=all.length-FREE;
+/* Public preview of the member list. The full list opens after logging in. The raw listings come from public town pages
+   and are still in houses.js, so the login covers the ranked list, not the facts about each house. */
+function rInvest(){const all=pubCosts().filter(l=>l.full).sort((a,b)=>((a.h.y>=1982?0:1e12)+a.all)-((b.h.y>=1982?0:1e12)+b.all)),n=all.length-FREE;
 document.querySelectorAll('[data-iv]').forEach(e=>e.textContent=t(e.dataset.iv,{k:all.length,n}));
 $('iv-free').innerHTML=all.slice(0,FREE).map(l=>{const h=l.h;return `<li class="ld"><div><h3>${rn(h)}</h3><p class="lf">${esc(facts(h).join(cjk()?'、':', ').replace(', Floor',', floor'))}</p></div><dl class="lk4">${[['price',h.price],['all',l.all],['be',l.be]].map(([k,v])=>`<div class="${k}"><dt>${t('d2.'+k)}</dt><dd>${yen(v)}</dd></div>`).join('')}</dl><details><summary>${t('d2.see')}</summary><div class="lb">${sheetHTML(l)}</div></details><div class="lg"><a class="lk" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${t(h.direct?'re.open':'re.list')}</a><button class="lk" data-check="${h.id}">${t('sv.row')}</button></div></li>`}).join('');
 $('iv-lock').innerHTML=all.slice(FREE,FREE+6).map(l=>`<li><b>${prefN(l.h.p)}</b><span>${t('d2.price')} ${yen(l.h.price)}</span><span class="mute">${t('iv.lock')}</span></li>`).join('')}
@@ -94,7 +94,7 @@ $('sv-list').innerHTML=SV.map(k=>`<li><div><h2>${t('sv.'+SVN[k])}</h2><p class="
 $('sv-opt').innerHTML=SV.map(k=>`<label class="ck" for="sv-${k}"><input type="checkbox" id="sv-${k}" value="${k}"${V.pick.includes(k)?' checked':''}><span>${t('sv.'+SVN[k])}</span></label>`).join('');
 const h=V.id&&realBy(V.id);if(h)$('sv-house').value=houseLine(h);
 opts('ow-cond',['4','1','2','3'].map(n=>[n,t('ow.c'+n)]),$('ow-cond').value||'4');
-for(const [o,m] of [['sv-out',V.msg],['ow-out',V.omsg]])$(o).innerHTML=m?`<h3 tabindex="-1">${t('sv.done')}</h3><p class="mute">${t('sv.donep')}</p><pre>${esc(m)}</pre><div class="row">${send(m)}</div>`:''}
+for(const [o,m,kd] of [['sv-out',V.msg,'sv'],['ow-out',V.omsg,'ow']])$(o).innerHTML=m?`<h3 tabindex="-1">${t('sv.done')}</h3><p class="mute">${t('sv.donep')}</p><pre>${esc(m)}</pre><div class="row">${send(m,kd)}</div>`:''}
 function askService(k,id){V.pick=[...new Set([...(id?[]:V.pick),k])];V.msg='';if(id)V.id=id;rServices();if(location.hash!=='#services'){location.hash='services';setTimeout(()=>$('sv-form').scrollIntoView(),60)}else $('sv-form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const okContact=s=>/^\S+@\S+\.\S+$/.test(s)||s.replace(/\D/g,'').length>=7;
 function formCheck(list){let first=null;for(const [id,bad,err,m] of list){$(err).textContent=bad?t(m):'';if($(id).tagName==='INPUT')$(id).setAttribute('aria-invalid',bad);if(bad&&!first)first=$(id)}if(first)(first.tagName==='INPUT'?first:first.querySelector('input')).focus();return !first}
@@ -104,7 +104,7 @@ $('sv-opt').onchange=()=>{V.pick=[...$('sv-opt').querySelectorAll(':checked')].m
 $('sv-house').oninput=()=>{V.id=''};
 $('sv-form').onsubmit=e=>{e.preventDefault();const n=$('sv-n').value.trim(),m=$('sv-m').value.trim(),ho=$('sv-house').value.trim();
 if(!formCheck([['sv-opt',!V.pick.length,'sve1','sv.e1'],['sv-n',!n,'sve2','sv.e2'],['sv-m',!okContact(m),'sve3','sv.e3']]))return;
-const h=V.id&&realBy(V.id);V.msg=[t('sv.hi'),`${t('sv.want')}: ${V.pick.map(k=>t('sv.'+SVN[k])).join(cjk()?'、':', ')}`,ho&&`${t('sv.house')}: ${ho}`,h&&yen(h.price),h&&h.url,h&&V.pick.includes('sheet')&&'\n'+sheetText(h)+'\n',`${t('m.name')}: ${n}`,`${t('sv.mail')}: ${m}`].filter(Boolean).join('\n');rServices();$('sv-out').querySelector('h3').focus()};
+V.who={n,m,nt:V.pick.map(k=>t('sv.'+SVN[k])).join(cjk()?'、':', ')+(ho?': '+ho:'')};const h=V.id&&realBy(V.id);V.msg=[t('sv.hi'),`${t('sv.want')}: ${V.pick.map(k=>t('sv.'+SVN[k])).join(cjk()?'、':', ')}`,ho&&`${t('sv.house')}: ${ho}`,h&&yen(h.price),h&&h.url,h&&V.pick.includes('sheet')&&'\n'+sheetText(h)+'\n',`${t('m.name')}: ${n}`,`${t('sv.mail')}: ${m}`].filter(Boolean).join('\n');rServices();$('sv-out').querySelector('h3').focus()};
 $('ow-form').onsubmit=e=>{e.preventDefault();const v=k=>$('ow-'+k).value.trim();
 if(!formCheck([['ow-place',!v('place'),'owe1','ow.e'],['ow-n',!v('n'),'owe2','sv.e2'],['ow-m',!okContact(v('m')),'owe3','sv.e3']]))return;
-V.omsg=[t('ow.hi'),...[['place','place'],['y','y'],['m2','m2'],['price','price']].filter(([k])=>v(k)).map(([k,l])=>`${t('ow.'+l)}: ${v(k)}`),`${t('ow.cond')}: ${t('ow.c'+v('cond'))}`,`${t('m.name')}: ${v('n')}`,`${t('sv.mail')}: ${v('m')}`].join('\n');rServices();$('ow-out').querySelector('h3').focus()}}
+V.owho={n:v('n'),m:v('m'),nt:t('ft.ow')+': '+v('place')};V.omsg=[t('ow.hi'),...[['place','place'],['y','y'],['m2','m2'],['price','price']].filter(([k])=>v(k)).map(([k,l])=>`${t('ow.'+l)}: ${v(k)}`),`${t('ow.cond')}: ${t('ow.c'+v('cond'))}`,`${t('m.name')}: ${v('n')}`,`${t('sv.mail')}: ${v('m')}`].join('\n');rServices();$('ow-out').querySelector('h3').focus()}}

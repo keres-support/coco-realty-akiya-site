@@ -578,3 +578,6 @@ ja:[
 const Q=[['where',['jp','tw','hk','sg','kr','my','th','id','ph','xx']],['budget',['b1','b2','b3','b4']],['goal',['holiday','rental','resale']],['time',['now','mid','later']],['fix',['none','some','lots']]];
 const CAP={b1:3e6,b2:8e6,b3:15e6,b4:1e12},STS=['new','talk','view','done'];
 const K0={scriv:100000,admin:150000,cont:15,ins:45000,up:15000,months:12,years:5,prep:200000,home:false};
+
+/* Login server. Source and setup notes are kept by Keres AI. */
+const API='https://coco-realty-login.keresai.workers.dev';
