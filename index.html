@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://keres-support.github.io/coco-realty-akiya-site/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@500;700&display=swap">
-<link rel="stylesheet" href="app.css?v=1229b">
+<link rel="stylesheet" href="app.css?v=1229c">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -57,7 +57,7 @@
 <div class="in gap"><h2 data-i="f.t">Is it for you?</h2><div class="fit2"><div><h3 data-i="f.y">It may be, if</h3><ul><li data-i="f.y1">you want a place to use, and any income is a bonus</li><li data-i="f.y2">you have cash for repairs on top of the price</li><li data-i="f.y3">you can wait months, not weeks</li><li data-i="f.y4">you have, or will pay for, someone local to look after it</li></ul></div>
 <div><h3 data-i="f.n">Not yet, if</h3><ul><li data-i="f.n1">you need the money back on a fixed date</li><li data-i="f.n2">you plan to resell quickly, since many rural homes are hard to sell</li><li data-i="f.n3">you hope for a visa, because owning property in Japan does not grant one</li><li data-i="f.n4">you would need a loan for the whole amount</li></ul></div></div></div>
 
-<div class="in gap hsv"><h2 data-i="hs.t"></h2><div><ul><li><h3 data-i="sv.1"></h3></li><li><h3 data-i="sv.2"></h3></li><li><h3 data-i="sv.3"></h3></li><li><h3 data-i="sv.4"></h3></li><li><h3 data-i="sv.5"></h3></li></ul><a class="btn" href="#services" data-i="hs.b"></a><p class="own2"><b data-i="hs.o"></b> <span data-i="hs.op"></span> <a class="lk" href="#owners" data-i="ft.ow"></a></p></div></div>
+<div class="in gap hsv"><h2 data-i="hs.t"></h2><div><ul><li><h3 data-i="sv.1"></h3></li><li><h3 data-i="sv.6"></h3></li><li><h3 data-i="sv.7"></h3></li><li><h3 data-i="sv.2"></h3></li><li><h3 data-i="sv.3"></h3></li><li><h3 data-i="sv.8"></h3></li><li><h3 data-i="sv.4"></h3></li><li><h3 data-i="sv.5"></h3></li></ul><a class="btn" href="#services" data-i="hs.b"></a><p class="own2"><b data-i="hs.o"></b> <span data-i="hs.op"></span> <a class="lk" href="#owners" data-i="ft.ow"></a></p></div></div>
 
 <div class="half night"><div class="ph"><img src="img/engawa.jpg" alt="Paper screens and a wooden porch in evening light" loading="lazy"></div><div class="tx"><h2 data-i="r.t">Sit on the porch for five questions</h2><p class="mute" data-i="r.p">This site teaches and estimates. Coco Realty, licensed in Osaka, handles viewings, negotiation and contracts, and can arrange renovation through partner contractors.</p><a class="btn lamp" href="#fit" data-i="cta">See if an akiya fits you</a></div></div>
 </section>
@@ -98,7 +98,7 @@
 
 <section id="v-services" hidden><div class="in pg">
 <div class="ttl"><h1 tabindex="-1" data-i="sv.t"></h1><p class="mute" data-i="sv.p"></p></div>
-<ul id="sv-list"></ul><p class="sm mute" style="margin-top:22px;max-width:75ch" data-i="sv.note"></p>
+<div id="sv-list"></div><p class="sm mute" style="margin-top:22px;max-width:75ch" data-i="sv.note"></p>
 <form class="frm svf" id="sv-form" novalidate><div><h2 data-i="sv.f"></h2><p class="mute" style="margin-top:8px" data-i="sv.fp"></p></div>
 <fieldset><legend data-i="sv.want"></legend><div id="sv-opt" aria-describedby="sve1"></div><span class="err" id="sve1"></span></fieldset>
 <div class="fld"><label for="sv-house" data-i="sv.house"></label><input id="sv-house" autocomplete="off" aria-describedby="svh"><small class="mute" id="svh" data-i="sv.hh"></small></div>
@@ -120,6 +120,16 @@
 <div class="two2"><div class="fld"><label for="ow-y" data-i="ow.y"></label><input id="ow-y" autocomplete="off"></div><div class="fld"><label for="ow-m2" data-i="ow.m2"></label><input id="ow-m2" autocomplete="off"></div><div class="fld"><label for="ow-price" data-i="ow.price"></label><input id="ow-price" autocomplete="off"></div><div class="fld"><label for="ow-cond" data-i="ow.cond"></label><select id="ow-cond"></select></div>
 <div class="fld"><label for="ow-n" data-i="m.name"></label><input id="ow-n" autocomplete="name" aria-describedby="owe2"><span class="err" id="owe2"></span></div><div class="fld"><label for="ow-m" data-i="sv.mail"></label><input id="ow-m" autocomplete="email" aria-describedby="owe3"><span class="err" id="owe3"></span></div></div>
 <p class="sm mute" data-i="ow.note"></p><div><button class="btn" data-i="sv.go"></button></div><div class="svo" id="ow-out"></div></form></div></section>
+
+<section id="v-pay" hidden><div class="in pg">
+<div class="ttl"><h1 tabindex="-1" data-i="py.t"></h1><p class="tst" data-i="py.p"></p></div>
+<div class="tabs3" id="py-tabs" role="group" aria-label="Service"></div>
+<div class="pyg"><form class="frm" id="py-form" novalidate>
+<div id="py-call"><div class="two2"><div class="fld"><label for="py-day" data-i="py.day"></label><input id="py-day" type="date" aria-describedby="pye1"><span class="err" id="pye1"></span></div><div class="fld"><label for="py-time" data-i="py.time"></label><select id="py-time"></select></div></div><p class="sm mute" id="py-tz"></p></div>
+<div class="fld"><label for="py-house" data-i="sv.house"></label><input id="py-house" autocomplete="off" aria-describedby="pyh pye2"><small class="mute" id="pyh" data-i="sv.hh"></small><span class="err" id="pye2"></span></div>
+<div class="two2"><div class="fld"><label for="py-n" data-i="m.name"></label><input id="py-n" autocomplete="name" aria-describedby="pye3"><span class="err" id="pye3"></span></div><div class="fld"><label for="py-m" data-i="sv.mail"></label><input id="py-m" autocomplete="email" aria-describedby="pye4"><span class="err" id="pye4"></span></div></div>
+<div><button class="btn" data-i="py.go"></button></div><div class="svo" id="py-out"></div></form>
+<aside class="pys night" id="py-sum"></aside></div></div></section>
 
 <section id="v-leads" hidden><div class="in pg">
 <div class="ttl"><h1 tabindex="-1" data-i="d2.t">Leads</h1><p class="mute" data-i="d2.p"></p></div>
@@ -154,12 +164,13 @@
 <details class="sm priv"><summary data-i="ft.c2">Privacy</summary><p data-i="ft.pv">This site has no accounts, tracking or advertising cookies. Your language and any houses you save stay in your own browser. It is hosted by GitHub and loads its lettering from Google, so both can see your IP address, as any web host can. If you choose to contact Coco Realty, the message goes through WhatsApp or your own email.</p></details>
 <p class="sm fine"><span data-i="ft.d">Figures are estimates for education, not legal, tax or investment advice. No returns are promised. Owning property in Japan does not grant a visa.</span> <span data-i="ft.ai">Pictures of houses are AI-generated and do not show the houses for sale.</span></p>
 </div></footer>
-<script src="content.js?v=1229b"></script>
-<script src="zh.js?v=1229b"></script>
-<script src="houses.js?v=1229b"></script>
-<script src="engine.js?v=1229b"></script>
-<script src="leads.js?v=1229b"></script>
-<script src="services.js?v=1229b"></script>
-<script src="app.js?v=1229b"></script>
+<script src="content.js?v=1229c"></script>
+<script src="zh.js?v=1229c"></script>
+<script src="houses.js?v=1229c"></script>
+<script src="engine.js?v=1229c"></script>
+<script src="leads.js?v=1229c"></script>
+<script src="services.js?v=1229c"></script>
+<script src="pay.js?v=1229c"></script>
+<script src="app.js?v=1229c"></script>
 </body>
 </html>

@@ -5,8 +5,11 @@
 const BRAND={en:'Coco Realty',ja:'ココリアルティ'};
 /* The licensed company behind the site. Leads open in WhatsApp or email, addressed here. */
 const AGENT={whatsapp:'13478019561',email:'cocorealty2@gmail.com',site:''};
-/* Prices for the paid services. Empty means the site says the price is confirmed first. Example: check:'¥30,000' or check:{en:'From ¥30,000',ja:'3万円から',zh:'3萬日圓起'}. */
-const PRICES={check:'',help:'',care:'',member:''};
+/* Prices, in yen. Only services with a yen price can be ordered in the test checkout (#pay). Leave a service as {} and the site says the price is confirmed first.
+   yen: the price, or the monthly price if month is true. setup: charged once at the start. pct: a share of the repair cost.
+   These are examples for the demo. Once Coco Realty agrees them, set EXAMPLE_PRICES to false and the "Example price" labels disappear. */
+const EXAMPLE_PRICES=true;
+const OFFERS={call:{yen:12000},report:{yen:24000},check:{},help:{},reno:{pct:5},care:{yen:15000,month:true,setup:85000},member:{}};
 /* Real photos of a house, once the owner, town or agent has given permission. Put the file in img/ and add a line:
    'wak-a-1793':{img:'gobo-1793.jpg',by:'Photo: Coco Realty'}. The id is the first item of the house's row in houses.js. */
 const PHOTO={};
