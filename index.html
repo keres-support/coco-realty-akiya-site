@@ -18,7 +18,7 @@
 <body>
 <header class="top"><div class="in">
 <a class="logo" href="#home"><span class="v" lang="ja" aria-hidden="true">空き家</span><span class="bn">Coco Realty</span></a>
-<nav id="nav" aria-label="Main"><a href="#homes" data-i="n.homes">Homes</a><a href="#costs" data-i="n.costs">Costs</a><a href="#guide" data-i="n.guide">Guide</a><a href="#fit" data-i="n.fit">Fit quiz</a></nav>
+<nav id="nav" aria-label="Main"><a href="#homes" data-i="n.homes">Homes</a><a href="#costs" data-i="n.costs">Costs</a><a href="#guide" data-i="n.guide">Guide</a><a href="#fit" data-i="n.fit">Fit quiz</a><a href="#services" data-i="n.sv"></a></nav>
 <div class="lang" id="lang" role="group" aria-label="Language / 言語"></div>
 </div></header>
 
@@ -57,6 +57,8 @@
 <div class="in gap"><h2 data-i="f.t">Is it for you?</h2><div class="fit2"><div><h3 data-i="f.y">It may be, if</h3><ul><li data-i="f.y1">you want a place to use, and any income is a bonus</li><li data-i="f.y2">you have cash for repairs on top of the price</li><li data-i="f.y3">you can wait months, not weeks</li><li data-i="f.y4">you have, or will pay for, someone local to look after it</li></ul></div>
 <div><h3 data-i="f.n">Not yet, if</h3><ul><li data-i="f.n1">you need the money back on a fixed date</li><li data-i="f.n2">you plan to resell quickly, since many rural homes are hard to sell</li><li data-i="f.n3">you hope for a visa, because owning property in Japan does not grant one</li><li data-i="f.n4">you would need a loan for the whole amount</li></ul></div></div></div>
 
+<div class="in gap hsv"><h2 data-i="hs.t"></h2><div><ul><li><h3 data-i="sv.1"></h3></li><li><h3 data-i="sv.2"></h3></li><li><h3 data-i="sv.3"></h3></li><li><h3 data-i="sv.4"></h3></li><li><h3 data-i="sv.5"></h3></li></ul><a class="btn" href="#services" data-i="hs.b"></a><p class="own2"><b data-i="hs.o"></b> <span data-i="hs.op"></span> <a class="lk" href="#owners" data-i="ft.ow"></a></p></div></div>
+
 <div class="half night"><div class="ph"><img src="img/engawa.jpg" alt="Paper screens and a wooden porch in evening light" loading="lazy"></div><div class="tx"><h2 data-i="r.t">Sit on the porch for five questions</h2><p class="mute" data-i="r.p">This site teaches and estimates. Coco Realty, licensed in Osaka, handles viewings, negotiation and contracts, and can arrange renovation through partner contractors.</p><a class="btn lamp" href="#fit" data-i="cta">See if an akiya fits you</a></div></div>
 </section>
 
@@ -66,6 +68,7 @@
 <div id="s-real">
 <div class="srch"><div><div class="map" id="map" role="group" aria-label="Japan"></div><p class="sm mute" style="margin-top:14px" data-i="re.map">Houses we list in each prefecture. Choose one to filter.</p></div><div class="sf"><div class="fld w"><label for="re-q" data-i="re.q">Town, prefecture or listing number</label><input id="re-q" autocomplete="off"></div><div class="fld"><label for="re-pref" data-i="re.pref">Prefecture</label><select id="re-pref"></select></div><div class="fld"><label for="re-max" data-i="w2.max">Highest price</label><input id="re-max" inputmode="numeric" placeholder="¥" autocomplete="off"></div><div class="fld"><label for="re-y" data-i="l.age">Built</label><select id="re-y"></select></div><div class="fld"><label for="re-sort" data-i="l.sort">Sort by</label><select id="re-sort"></select></div><button class="lk" id="re-reset" data-i="l.reset">Clear filters</button></div></div>
 <div class="rc"><p id="re-count" role="status"></p><p class="sm mute"><span id="re-seen"></span> <span data-i="re.warn">A house may have sold since, so open the official listing before you rely on it. Totals with repairs are our rough estimate, not the seller’s.</span></p><p id="re-say" class="sm" role="status"></p></div>
+<p class="ivb"><b data-i="sv.5"></b> <span data-i="sv.5p"></span> <a class="lk" href="#investors" data-i="iv.b"></a></p>
 <ul id="re-list"></ul><button class="btn line" id="re-more" style="margin-top:28px"></button>
 <div class="srcs"><h2 data-i="re.src">Where these houses come from</h2><p class="mute" style="margin-top:10px" data-i="re.srcp">Facts only, read from public pages. Photos and full descriptions stay on the official listing. Rentals, bare land, sold houses and houses under negotiation are left out.</p><ul class="sl" id="re-src"></ul></div></div>
 <div id="s-paste" class="find2" hidden><div class="stk2"><h2 data-i="pa.t">Test a house you found</h2><p class="mute" data-i="pa.p">Paste the text of a listing in Japanese or English. The price, sizes, age and problems are read out for you.</p><div class="fld"><label for="pa-text" data-i="pa.l">Listing text</label><textarea id="pa-text" rows="9"></textarea></div><div><button class="btn" id="pa-go" data-i="pa.go">Read the listing</button></div><p id="pa-msg" class="mute" role="status"></p></div><div id="pa-out"></div></div>
@@ -93,6 +96,31 @@
 
 <section id="v-fit" hidden><div class="qz"><div class="ph"><img src="img/nagano.jpg" alt="Thatched farmhouse in the hills"></div><div class="quiz" id="quiz"></div></div></section>
 
+<section id="v-services" hidden><div class="in pg">
+<div class="ttl"><h1 tabindex="-1" data-i="sv.t"></h1><p class="mute" data-i="sv.p"></p></div>
+<ul id="sv-list"></ul><p class="sm mute" style="margin-top:22px;max-width:75ch" data-i="sv.note"></p>
+<form class="frm svf" id="sv-form" novalidate><div><h2 data-i="sv.f"></h2><p class="mute" style="margin-top:8px" data-i="sv.fp"></p></div>
+<fieldset><legend data-i="sv.want"></legend><div id="sv-opt" aria-describedby="sve1"></div><span class="err" id="sve1"></span></fieldset>
+<div class="fld"><label for="sv-house" data-i="sv.house"></label><input id="sv-house" autocomplete="off" aria-describedby="svh"><small class="mute" id="svh" data-i="sv.hh"></small></div>
+<div class="two2"><div class="fld"><label for="sv-n" data-i="m.name"></label><input id="sv-n" autocomplete="name" aria-describedby="sve2"><span class="err" id="sve2"></span></div><div class="fld"><label for="sv-m" data-i="sv.mail"></label><input id="sv-m" autocomplete="email" aria-describedby="sve3"><span class="err" id="sve3"></span></div></div>
+<div><button class="btn" data-i="sv.go"></button></div><div class="svo" id="sv-out"></div></form></div></section>
+
+<section id="v-investors" hidden><div class="in pg">
+<div class="ttl"><h1 tabindex="-1" data-i="iv.t"></h1><p class="mute" data-iv="iv.p"></p></div>
+<h2 class="h2s" data-i="iv.f"></h2><p class="sm mute" style="margin-top:10px" data-i="d2.best"></p><ul id="iv-free"></ul>
+<div class="ivl"><div><h2 class="h2s" data-iv="iv.l"></h2><p class="mute" data-i="iv.lp"></p><button class="btn" data-svp="member" data-i="iv.j"></button></div><ul id="iv-lock"></ul></div>
+<h2 class="h2s" data-i="iv.g"></h2><ul class="lst t" style="margin-top:22px"><li><h3 data-i="iv.1"></h3><p class="mute" data-i="iv.1p"></p></li><li><h3 data-i="iv.2"></h3><p class="mute" data-i="iv.2p"></p></li><li><h3 data-i="iv.3"></h3><p class="mute" data-i="iv.3p"></p></li></ul>
+<p class="sm mute" style="max-width:75ch" data-i="iv.n"></p></div></section>
+
+<section id="v-owners" hidden><div class="in pg">
+<div class="ttl"><h1 tabindex="-1" data-i="ow.t"></h1><p class="mute" data-i="ow.p"></p></div>
+<ul class="lst t" style="margin-top:0"><li><h3 aria-level="2" data-i="ow.1"></h3><p class="mute" data-i="ow.1p"></p></li><li><h3 aria-level="2" data-i="ow.2"></h3><p class="mute" data-i="ow.2p"></p></li><li><h3 aria-level="2" data-i="ow.3"></h3><p class="mute" data-i="ow.3p"></p></li></ul>
+<form class="frm svf" id="ow-form" novalidate><div><h2 data-i="ow.f"></h2><p class="mute" style="margin-top:8px" data-i="sv.fp"></p></div>
+<div class="fld"><label for="ow-place" data-i="ow.place"></label><input id="ow-place" autocomplete="off" aria-describedby="owe1"><span class="err" id="owe1"></span></div>
+<div class="two2"><div class="fld"><label for="ow-y" data-i="ow.y"></label><input id="ow-y" autocomplete="off"></div><div class="fld"><label for="ow-m2" data-i="ow.m2"></label><input id="ow-m2" autocomplete="off"></div><div class="fld"><label for="ow-price" data-i="ow.price"></label><input id="ow-price" autocomplete="off"></div><div class="fld"><label for="ow-cond" data-i="ow.cond"></label><select id="ow-cond"></select></div>
+<div class="fld"><label for="ow-n" data-i="m.name"></label><input id="ow-n" autocomplete="name" aria-describedby="owe2"><span class="err" id="owe2"></span></div><div class="fld"><label for="ow-m" data-i="sv.mail"></label><input id="ow-m" autocomplete="email" aria-describedby="owe3"><span class="err" id="owe3"></span></div></div>
+<p class="sm mute" data-i="ow.note"></p><div><button class="btn" data-i="sv.go"></button></div><div class="svo" id="ow-out"></div></form></div></section>
+
 <section id="v-leads" hidden><div class="in pg">
 <div class="ttl"><h1 tabindex="-1" data-i="d2.t">Leads</h1><p class="mute" data-i="d2.p"></p></div>
 <div class="tabs3" id="ld-tabs" role="group" aria-label="Leads"></div>
@@ -105,6 +133,7 @@
 <form id="b-form" class="bf" novalidate><div class="fld w"><label for="b-text" data-i="d2.paste"></label><textarea id="b-text" rows="5"></textarea></div><div class="w"><button type="button" class="btn line" id="b-read" data-i="d2.read"></button></div>
 <div class="fld"><label for="b-n" data-i="d2.name"></label><input id="b-n" autocomplete="off"></div><div class="fld"><label for="b-m" data-i="d2.con"></label><input id="b-m" autocomplete="off"></div>
 <div class="fld"><label for="b-budget" data-i="d2.bud"></label><select id="b-budget"></select></div><div class="fld"><label for="b-where" data-i="d2.where"></label><select id="b-where"></select></div><div class="fld"><label for="b-time" data-i="d2.time"></label><select id="b-time"></select></div><div class="fld"><label for="b-goal" data-i="d2.goal"></label><select id="b-goal"></select></div>
+<div class="fld w"><label for="b-nt" data-i="d2.note"></label><input id="b-nt" maxlength="300" autocomplete="off"></div>
 <div class="w"><p id="b-msg" role="status"></p><button class="btn" data-i="d2.add"></button></div></form>
 <div class="lc"><p id="b-count" role="status"></p><button class="lk" data-dl data-i="d2.dl"></button></div><ul id="b-list"></ul></div>
 <p class="sm mute" style="margin-top:34px;max-width:70ch" data-i="d2.priv"></p><p><a class="lk" href="#start" data-i="d2.ad"></a></p>
@@ -121,7 +150,7 @@
 <footer><div class="in">
 <div><div class="big bn">Coco Realty</div><p class="mute" style="margin-top:18px" data-i="ft.p">This is a demo. Quiz details stay on this page unless you choose to send them. Listings you paste and web searches are handled by Claude.</p></div>
 <div><h3 aria-level="2" data-i="ft.a">Company</h3><p class="mute" data-i="ft.a1">Coco Realty Co., Ltd., Dojima, Kita-ku, Osaka</p><p class="mute" data-i="ft.a2">Osaka Prefectural Governor License (2) No. 0062628</p></div>
-<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p></div>
+<div><h3 aria-level="2" data-i="ft.c">Contact</h3><p><a href="https://wa.me/13478019561" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><p><a href="mailto:cocorealty2@gmail.com" style="overflow-wrap:anywhere">cocorealty2@gmail.com</a></p><p><a href="#owners" data-i="ft.ow"></a></p></div>
 <details class="sm priv"><summary data-i="ft.c2">Privacy</summary><p data-i="ft.pv">This site has no accounts, tracking or advertising cookies. Your language and any houses you save stay in your own browser. It is hosted by GitHub and loads its lettering from Google, so both can see your IP address, as any web host can. If you choose to contact Coco Realty, the message goes through WhatsApp or your own email.</p></details>
 <p class="sm fine"><span data-i="ft.d">Figures are estimates for education, not legal, tax or investment advice. No returns are promised. Owning property in Japan does not grant a visa.</span> <span data-i="ft.ai">Pictures of houses are AI-generated and do not show the houses for sale.</span></p>
 </div></footer>
@@ -130,6 +159,7 @@
 <script src="houses.js"></script>
 <script src="engine.js"></script>
 <script src="leads.js"></script>
+<script src="services.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

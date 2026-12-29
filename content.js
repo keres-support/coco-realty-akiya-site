@@ -5,6 +5,8 @@
 const BRAND={en:'Coco Realty',ja:'ココリアルティ'};
 /* The licensed company behind the site. Leads open in WhatsApp or email, addressed here. */
 const AGENT={whatsapp:'13478019561',email:'cocorealty2@gmail.com',site:''};
+/* Prices for the paid services. Empty means the site says the price is confirmed first. Example: check:'¥30,000' or check:{en:'From ¥30,000',ja:'3万円から',zh:'3萬日圓起'}. */
+const PRICES={check:'',help:'',care:'',member:''};
 /* Real photos of a house, once the owner, town or agent has given permission. Put the file in img/ and add a line:
    'wak-a-1793':{img:'gobo-1793.jpg',by:'Photo: Coco Realty'}. The id is the first item of the house's row in houses.js. */
 const PHOTO={};

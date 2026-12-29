@@ -80,7 +80,7 @@ rLeadList();rBuyers()}
 /* Reads the message the website prepares, in any of its three languages. */
 function readBuyer(src){const s=src.normalize('NFKC'),o={};
 for(const L1 of Object.keys(T)){const w=k=>(T[L1][k]??'').normalize('NFKC');for(const [k,vs] of Q){if(o[k]||!w('q.'+k))continue;const i=s.indexOf(w('q.'+k));if(i<0)continue;const line=s.slice(i+w('q.'+k).length).split('\n')[0];const hit=vs.filter(v=>w(k+'.'+v)&&line.includes(w(k+'.'+v))).sort((a,b)=>w(k+'.'+b).length-w(k+'.'+a).length)[0];if(hit)o[k]=hit}
-const line=k=>{const m=s.split('\n').find(x=>w(k)&&x.trim().startsWith(w(k)+':'));return m?m.trim().slice(w(k).length+1).trim():''};o.n||=line('m.name');o.m||=line('m.mail')}
+const line=k=>{const m=s.split('\n').find(x=>w(k)&&x.trim().startsWith(w(k)+':'));return m?m.trim().slice(w(k).length+1).trim():''};o.n||=line('m.name');o.m||=line('sv.mail')||line('m.mail');o.nt||=[line('sv.want'),line('sv.house'),line('ow.place')&&w('ft.ow')+': '+line('ow.place')].filter(Boolean).join('; ')}
 o.m||=(s.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i)||[''])[0];return o}
 const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function download(){let rows,name;if(D.tab==='b'){name='coco-realty-buyers.csv';rows=[['d2.name','d2.con','d2.bud','d2.where','d2.time','d2.goal','d2.st','d2.note'].map(k=>t(k)),...D.b.map(p=>[p.n,p.m,p.budget&&t('budget.'+p.budget),p.where&&t('where.'+p.where),p.time&&t('time.'+p.time),p.goal&&t('goal.'+p.goal),t('st.'+p.st),p.nt])]}
@@ -96,8 +96,8 @@ $('ld-more').onclick=()=>{const n=D.n;D.n+=12;rLeadList();$('ld-list').children[
 $('ld-list').addEventListener('toggle',e=>{const d=e.target,id=d.dataset?.id;if(d.tagName!=='DETAILS'||!id)return;D.open[id]=d.open;if(d.open&&!d.querySelector('.lb').innerHTML)d.querySelector('.lb').innerHTML=sheetHTML(leadCosts().find(l=>l.h.id===id))},true);
 $('ld-list').onchange=e=>{const d=e.target.dataset;if(d.hs){setH(d.hs,{st:e.target.value});rLeadList();$('hs-'+d.hs)?.focus()}else if(d.hn)setH(d.hn,{nt:e.target.value})};
 document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=download);
-$('b-read').onclick=()=>{const o=readBuyer($('b-text').value),ok=Object.values(o).some(Boolean);if(o.n)$('b-n').value=o.n;if(o.m)$('b-m').value=o.m;for(const k of['budget','where','time','goal'])if(o[k])$('b-'+k).value=o[k];$('b-msg').textContent=t(ok?'d2.readok':'d2.readno')};
+$('b-read').onclick=()=>{const o=readBuyer($('b-text').value),ok=Object.values(o).some(Boolean);if(o.n)$('b-n').value=o.n;if(o.m)$('b-m').value=o.m;for(const k of['budget','where','time','goal'])if(o[k])$('b-'+k).value=o[k];$('b-nt').value=o.nt||'';$('b-msg').textContent=t(ok?'d2.readok':'d2.readno')};
 $('b-form').onsubmit=e=>{e.preventDefault();const n=$('b-n').value.trim();if(!n){$('b-msg').textContent=t('d2.need');$('b-n').focus();return}
-D.b=[{id:'b'+Date.now().toString(36),n:n.slice(0,80),m:$('b-m').value.trim().slice(0,120),budget:$('b-budget').value,where:$('b-where').value,time:$('b-time').value,goal:$('b-goal').value,st:'new',nt:''},...D.b];keepD();$('b-form').reset();$('b-msg').textContent='';rLeads();$('b-n').focus()};
+D.b=[{id:'b'+Date.now().toString(36),n:n.slice(0,80),m:$('b-m').value.trim().slice(0,120),budget:$('b-budget').value,where:$('b-where').value,time:$('b-time').value,goal:$('b-goal').value,st:'new',nt:$('b-nt').value.trim().slice(0,300)},...D.b];keepD();$('b-form').reset();$('b-msg').textContent='';rLeads();$('b-n').focus()};
 $('b-list').onchange=e=>{const d=e.target.dataset,id=d.bs||d.bn;if(id){D.b=D.b.map(p=>p.id===id?{...p,[d.bs?'st':'nt']:e.target.value}:p);keepD()}};
 $('b-list').onclick=e=>{const d=e.target.dataset;if(d.fit){D.tab='h';D.f={pref:'',max:CAP[d.fit]>=1e12?0:CAP[d.fit],sort:'1',which:'full',st:''};D.n=12;rLeads();scrollTo(0,0)}else if(d.bd){if(d.sure){D.b=D.b.filter(p=>p.id!==d.bd);keepD();rLeads()}else{d.sure=1;e.target.textContent=t('d2.delq')}}}}

@@ -12,13 +12,21 @@ Plain HTML, CSS and JavaScript. There is nothing to install.
 | `content.js`, `zh.js` | Wording, contact details and settings |
 | `houses.js` | Houses read from public akiya bank pages on December 25, 2026. Facts only, with links to the official listings. The site shows the 524 in western Japan; `WEST` in `content.js` sets the area |
 | `leads.js` | The leads page, `#leads`: 61 houses that state size and age, with every cost, and a buyers list that starts empty |
+| `services.js` | Paid help for buyers `#services`, investor leads preview `#investors`, and the page for owners `#owners` |
 | `engine.js` | Cost calculations |
 | `app.js` | Search, calculator, quiz |
 
 The New York site for the same client: https://github.com/keres-support/kawagishi-new-york-site
 
+## Setting prices
+
+Open `content.js` and fill in `PRICES` for the house check, buying help, care and membership. While one is empty, the site says the price is confirmed first.
+
 ## Before launch
 
+- [ ] Confirm with Coco Realty which services it will offer, where, and at what price.
+- [ ] Have a Japanese lawyer confirm the services can be charged on top of the agent fee.
+- [ ] Before charging for investor leads, move the listings behind a login and a server. Today they are all in `houses.js`, which anyone can read. Also confirm the towns allow it.
 - [ ] Refresh the houses. They may have sold since they were read.
 - [ ] Have a licensed agent check the taxes and fees.
 - [ ] Have a native speaker check the Traditional Chinese.
