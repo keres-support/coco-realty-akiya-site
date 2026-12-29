@@ -18,6 +18,10 @@ Plain HTML, CSS and JavaScript. There is nothing to install.
 
 The New York site for the same client: https://github.com/keres-support/kawagishi-new-york-site
 
+## Updating
+
+After changing any `.js` or `.css` file, change `?v=1229b` in `index.html` to something new, or returning visitors may see old files for about ten minutes.
+
 ## Setting prices
 
 Open `content.js` and fill in `PRICES` for the house check, buying help, care and membership. While one is empty, the site says the price is confirmed first.
