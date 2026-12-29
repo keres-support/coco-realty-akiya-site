@@ -40,13 +40,17 @@ Object.assign(T.ja,{
 'd2.ad':'広告用ページを開く'});
 
 const HST=['new','check','view','offer','pass'];
-let D={tab:'h',f:{pref:'',max:0,sort:'1',which:'full',st:''},n:12,h:{},b:[],people:null,open:{}},LC=null;
+let D={tab:'h',f:{pref:'',max:0,sort:'1',which:'full',st:''},n:12,h:{},b:[],people:null,own:[],open:{}},LC=null;
 /* One lead per real listing: the listing, its cost sheet, the resale price that breaks even, and the fee ceiling. */
-const leadCosts=()=>LC??=RL.map(h=>{const k=fromHome(guess(h)),r=calc(k);return{h,k,r,all:r.cash,be:breakEven(k),fee:feeOf(h.price),full:!!(h.m20&&h.y)}});
+const costOf=h=>{const k=fromHome(guess(h)),r=calc(k);return{h,k,r,all:r.cash,be:breakEven(k),fee:feeOf(h.price),full:!!(h.own||h.m20&&h.y)}};
+const pubCosts=()=>LC??=RL.map(costOf),leadCosts=()=>[...(D.ownL||[]),...pubCosts()];
+/* Houses the team added. They come from the login server and are only in memory while someone is logged in. */
+const ownHouse=o=>({id:o.id,p:o.p,me:o.town,mj:o.town,d:'',no:'',price:o.price,ly:o.ly,q:0,real:1,own:1,shared:o.shared,about:o.about,url:o.url,direct:true,n:o.town+', '+PJ[o.p][1],nj:o.town,y:o.y,ya:false,land0:o.land,m20:o.m2,miss:[!o.m2&&'m2',!o.land&&'land',!o.y&&'y'].filter(Boolean),land:o.land||200,m2:o.m2||rooms(o.ly)});
+const setOwn=l=>{D.own=(l||[]).filter(o=>PJ[o.p]);D.ownL=D.own.map(o=>costOf(ownHouse(o)))},ownBy=id=>{const l=D.ownL?.find(l=>l.h.id===id);return l&&guess(l.h)};
 const stOf=id=>HST.includes(D.h[id]?.st)?D.h[id].st:'new';
 const setH=(id,o)=>{D.h={...D.h,[id]:{...D.h[id],...o}};put('/house',{id,st:stOf(id),nt:D.h[id].nt||''})};
 function leadList(noSt){const f=D.f,by={1:l=>(l.h.y>=1982?0:1e12)+l.all,2:l=>l.all,3:l=>l.h.price,4:l=>-l.fee*1e3+l.all/1e6,5:l=>-(l.h.y||0)}[f.sort];
-return leadCosts().filter(l=>(f.which==='any'||l.full)&&inP(l.h,f.pref)&&(!f.max||l.all<=f.max)&&(noSt||!f.st||stOf(l.h.id)===f.st)).sort((a,b)=>by(a)-by(b)||a.all-b.all)}
+return leadCosts().filter(l=>(f.which==='any'||l.full)&&inP(l.h,f.pref)&&(!f.max||l.all<=f.max)&&(noSt||!f.st||stOf(l.h.id)===f.st)).sort((a,b)=>(b.h.own||0)-(a.h.own||0)||by(a)-by(b)||a.all-b.all)}
 /* Every line of the cost sheet: [label, yen, where the figure comes from]. The three groups add up to r.cash. */
 const sheet=({h,k,r})=>[['d2.g1',[['k.price',h.price,'real'],['k.agentB',r.agentB,'law'],['k.stampB',r.stampB,'rate'],['k.regT',r.regT,'rough'],['k.acqT',r.acqT,'rough'],['k.scriv',k.scriv,'rough'],['k.admin',k.admin,'rough']]],
 ['d2.g2',[...ITEMS.map(i=>['k.'+i,k.reno[i]||0,'rough']),['k.cont',r.spare,'rough']]],
@@ -56,20 +60,20 @@ const full=n=>cjk()?yen(n).includes('億')||n%1e4?Math.round(n).toLocaleString('
 function sheetHTML(l){const row=([a,v,s])=>`<div><dt>${t(a).replace(/[,、，]\s*%$/,'')}<small>${t('d2.'+s)}</small></dt><dd>${full(v)}</dd></div>`,m=l.h.miss;
 return `${m.length?`<p class="lw">${t('d2.assume',{l:m.map(x=>t('d2.a'+x)).join(cjk()?'、':', ')})}</p>`:''}<div class="lsh">${sheet(l).map(([g,v])=>{const z=v.filter(x=>x[1]>0);return `<div><h4>${t(g)}<b>${full(z.reduce((a,x)=>a+x[1],0))}</b></h4><dl>${z.map(row).join('')}</dl></div>`}).join('')}</div>
 <dl class="ltot"><div><dt>${t('d2.sum')}</dt><dd>${full(l.all)}</dd></div><div><dt>${t('d2.beL')}</dt><dd>${full(l.be)}</dd></div><div><dt>${t('d2.feeS')}</dt><dd>${full(feeOf(l.be))}</dd></div></dl><p class="sm mute">${t('d2.basis')}</p>`}
-const leadRow=l=>{const h=l.h,id=h.id,s=stOf(id);return `<li class="ld" data-id="${id}"><div class="lh"><div><h3 aria-level="2">${rn(h)}</h3><p class="sm mute"><span lang="ja">${esc(cjk()?prefN(h.p)+(h.d?' '+h.d:''):h.mj+(h.d?' '+h.d:''))}</span> <span>${t('re.no',{n:esc(h.no)})}</span></p><p class="lf">${esc(facts(h).join(cjk()?'、':', ').replace(', Floor',', floor'))}</p></div>
+const leadRow=l=>{const h=l.h,id=h.id,s=stOf(id);return `<li class="ld" data-id="${id}"><div class="lh"><div><h3 aria-level="2">${rn(h)}</h3><p class="sm mute"><span lang="ja">${h.own&&!cjk()?'':esc(cjk()?prefN(h.p)+(h.d?' '+h.d:''):h.mj+(h.d?' '+h.d:''))}</span> ${h.own?`<span class="tag">${t(isStaff()?h.shared?'oh.pub':'oh.priv':'oh.mem')}</span>`:`<span>${t('re.no',{n:esc(h.no)})}</span>`}</p><p class="lf">${esc(facts(h).join(cjk()?'、':', ').replace(', Floor',', floor'))}</p>${h.about?`<p class="ab">${esc(h.about)}</p>`:''}</div>
 <div class="fld"><label for="hs-${id}">${t('d2.st')}</label><select id="hs-${id}" data-hs="${id}">${HST.map(x=>`<option value="${x}"${x===s?' selected':''}>${t('hs.'+x)}</option>`).join('')}</select></div></div>
 <dl class="lk4">${[['price',h.price],['all',l.all],['be',l.be],['fee',l.fee]].map(([k,v])=>`<div class="${k}"><dt>${t('d2.'+k)}</dt><dd>${yen(v)}</dd></div>`).join('')}</dl>
 <details data-id="${id}"${D.open[id]?' open':''}><summary>${t('d2.see')}</summary><div class="lb">${D.open[id]?sheetHTML(l):''}</div></details>
-<div class="lg"><a class="lk" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${t(h.direct?'re.open':'re.list')}</a><button class="lk" data-calc="${id}">${t('d2.calc')}</button><div class="fld"><label for="hn-${id}">${t('d2.note')}</label><input id="hn-${id}" data-hn="${id}" autocomplete="off" maxlength="300" value="${esc(D.h[id]?.nt||'')}"></div></div></li>`};
+<div class="lg">${h.url?`<a class="lk" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${t(h.direct?'re.open':'re.list')}</a>`:''}<button class="lk" data-calc="${id}">${t('d2.calc')}</button><div class="fld"><label for="hn-${id}">${t('d2.note')}</label><input id="hn-${id}" data-hn="${id}" autocomplete="off" maxlength="300" value="${esc(D.h[id]?.nt||'')}"></div></div>${h.own&&isStaff()?`<div class="lg2"><button class="lk" data-osh="${id}">${t(h.shared?'oh.unshare':'oh.share')}</button><button class="lk" data-oed="${id}">${t('oh.edit')}</button><button class="lk" data-odl="${id}">${t('pe.del')}</button></div>`:''}</li>`};
 const capFit=b=>leadCosts().filter(l=>l.full&&l.all<=CAP[b]).length;
-function rBuyers(){$('b-list').innerHTML=D.b.length?D.b.map(p=>`<li class="by"><div><h3 aria-level="2">${esc(p.n)}</h3><p>${esc(p.m||'')}</p></div><p class="sm">${[['bud','budget'],['where','where'],['time','time'],['goal','goal']].map(([l,k])=>`<span><b>${t('d2.'+l)}</b> ${p[k]?t(k+'.'+p[k]):t('d2.unk')}</span>`).join('')}</p><div class="fld"><label for="bs-${p.id}">${t('d2.st')}</label><select id="bs-${p.id}" data-bs="${p.id}">${STS.map(s=>`<option value="${s}"${s===p.st?' selected':''}>${t('st.'+s)}</option>`).join('')}</select></div><div class="fld"><label for="bn-${p.id}">${t('d2.note')}</label><input id="bn-${p.id}" data-bn="${p.id}" maxlength="300" autocomplete="off" value="${esc(p.nt||'')}"></div><div class="lg2">${p.budget?`<button class="lk" data-fit="${p.budget}">${t('d2.fits',{n:capFit(p.budget)})}</button>`:''}<button class="lk" data-bd="${p.id}">${t('d2.del')}</button></div></li>`).join(''):'';
+function rBuyers(){$('b-list').innerHTML=D.b.length?D.b.map(p=>`<li class="by"><div><h3 aria-level="2">${esc(p.n)}</h3><p>${esc(p.m||'')}</p>${p.web?`<p class="sm mute">${t('d2.web',{d:new Date(p.at).toLocaleDateString(HTMLL[S.lang],{month:'short',day:'numeric'})})}</p>`:''}</div><p class="sm">${[['bud','budget'],['where','where'],['time','time'],['goal','goal']].map(([l,k])=>`<span><b>${t('d2.'+l)}</b> ${p[k]?t(k+'.'+p[k]):t('d2.unk')}</span>`).join('')}</p><div class="fld"><label for="bs-${p.id}">${t('d2.st')}</label><select id="bs-${p.id}" data-bs="${p.id}">${STS.map(s=>`<option value="${s}"${s===p.st?' selected':''}>${t('st.'+s)}</option>`).join('')}</select></div><div class="fld"><label for="bn-${p.id}">${t('d2.note')}</label><input id="bn-${p.id}" data-bn="${p.id}" maxlength="300" autocomplete="off" value="${esc(p.nt||'')}"></div>${p.msg?`<details class="bm"><summary>${t('d2.msg')}</summary><pre>${esc(p.msg)}</pre></details>`:''}<div class="lg2">${p.budget?`<button class="lk" data-fit="${p.budget}">${t('d2.fits',{n:capFit(p.budget)})}</button>`:''}<button class="lk" data-bd="${p.id}">${t('d2.del')}</button></div></li>`).join(''):'';
 $('b-count').textContent=D.b.length?t('d2.bpn',{n:D.b.length}):t('d2.bp')}
 function rLeadList(){const r=leadList(),un=leadList(1);
 $('ld-sum').innerHTML=HST.map(s=>`<button data-st="${s}" aria-pressed="${D.f.st===s}"><b>${un.filter(l=>stOf(l.h.id)===s).length}</b>${t('hs.'+s)}</button>`).join('');
 $('ld-count').textContent=r.length?t('d2.n',{n:r.length})+' '+t('re.seen',{d:seen()}):t('d2.none');
 $('ld-list').innerHTML=r.slice(0,D.n).map(leadRow).join('');$('ld-more').hidden=r.length<=D.n;$('ld-more').textContent=t('d2.more',{n:Math.min(12,r.length-D.n)})}
 function rLeads(){if(!A.user){for(const i of['ld-list','b-list','pe-list','pe-out','ld-tabs','ld-sum'])$(i).innerHTML='';return}
-if(D.tab==='b'&&!isStaff()||D.tab==='p'&&!D.people)D.tab='h';$('ld-who').textContent=t('lo.as',{n:A.user.name});$('ld-priv').textContent=t(isStaff()?'d2.priv':'d2.privm');$('ld-ad').hidden=!isStaff();$('ld-p0').textContent=t(isStaff()?'d2.p':'d2.pm');
+if(D.tab==='b'&&!isStaff()||D.tab==='p'&&!D.people)D.tab='h';$('ld-who').textContent=t('lo.as',{n:A.user.name});$('ld-priv').textContent=t(isStaff()?'d2.priv':'d2.privm');$('ld-ad').hidden=!isStaff();$('oh-box').hidden=!isStaff();opts('oh-p',WEST.map(p=>[p,prefN(p)]),$('oh-p').value||WEST[0]);$('oh-go').textContent=t(D.oid?'oh.save':'oh.add');$('oh-no').hidden=!D.oid;$('ld-p0').textContent=t(isStaff()?'d2.p':'d2.pm');
 const have=[...new Set(RL.map(h=>h.p))].map(p=>[p,prefN(p)]).sort((a,b)=>a[1].localeCompare(b[1],HTMLL[S.lang]));
 $('ld-tabs').innerHTML=[['h','d2.th'],...(isStaff()?[['b','d2.tb']]:[]),...(D.people?[['p','pe.t']]:[])].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${D.tab===k}">${t(l)} (${k==='h'?leadCosts().filter(x=>x.full).length:k==='p'?D.people.length:D.b.length})</button>`).join('');
 $('ld-h').hidden=D.tab!=='h';$('ld-b').hidden=D.tab!=='b';$('ld-p').hidden=D.tab!=='p';
@@ -83,10 +87,23 @@ for(const L1 of Object.keys(T)){const w=k=>(T[L1][k]??'').normalize('NFKC');for(
 const line=k=>{const m=s.split('\n').find(x=>w(k)&&x.trim().startsWith(w(k)+':'));return m?m.trim().slice(w(k).length+1).trim():''};o.n||=line('m.name');o.m||=line('sv.mail')||line('m.mail');o.nt||=[line('sv.want'),line('sv.house'),line('ow.place')&&w('ft.ow')+': '+line('ow.place')].filter(Boolean).join('; ')}
 o.m||=(s.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i)||[''])[0];return o}
 const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-function download(){let rows,name;if(D.tab==='b'){name='coco-realty-buyers.csv';rows=[['d2.name','d2.con','d2.bud','d2.where','d2.time','d2.goal','d2.st','d2.note'].map(k=>t(k)),...D.b.map(p=>[p.n,p.m,p.budget&&t('budget.'+p.budget),p.where&&t('where.'+p.where),p.time&&t('time.'+p.time),p.goal&&t('goal.'+p.goal),t('st.'+p.st),p.nt])]}
+function download(){let rows,name;if(D.tab==='b'){name='coco-realty-buyers.csv';rows=[['d2.name','d2.con','d2.bud','d2.where','d2.time','d2.goal','d2.st','d2.note','d2.msgc'].map(k=>t(k)),...D.b.map(p=>[p.n,p.m,p.budget&&t('budget.'+p.budget),p.where&&t('where.'+p.where),p.time&&t('time.'+p.time),p.goal&&t('goal.'+p.goal),t('st.'+p.st),p.nt,p.msg])]}
 else{name='coco-realty-houses.csv';rows=[[t('ho.h1'),'No.',t('re.pref'),t('l.age'),t('k.m2'),t('k.land'),t('d2.price'),t('d2.g1'),t('d2.g2'),t('d2.g3'),t('d2.sum'),t('d2.beL'),t('d2.fee'),t('d2.st'),t('d2.note'),'URL'],...leadList().map(l=>{const h=l.h;return[cjk()?h.mj:h.me,h.no,prefN(h.p),h.y||'',h.m20||'',h.land0||'',h.price,h.price+l.r.buy,l.r.reno,l.r.hold,l.all,l.be,l.fee,t('hs.'+stOf(h.id)),D.h[h.id]?.nt,h.url]})]}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
-function startLeads(){
+/* Private houses: add, edit, share with members, remove. */
+const ohF=['town','price','m2','land','y','ly','url','about'];
+function ohFill(o){D.oid=o?.id||'';for(const k of ohF){const v=o?.[k]||'';$('oh-'+k).value=k==='price'&&v?v.toLocaleString('en-US'):v}if(o)$('oh-p').value=o.p;$('oh-sh').checked=!!o?.shared;$('oh-msg').textContent=''}
+async function ohSave(o){const r=await put('/own',o);if(r)await load().catch(()=>{});return r}
+function startOwn(){
+$('oh-form').onsubmit=async e=>{e.preventDefault();const v=k=>$('oh-'+k).value.trim(),u=v('url');
+if(!v('town')||!(num(v('price'))>0)){$('oh-msg').textContent=t('oh.need');return}if(u&&!/^https?:\/\/\S+$/.test(u)){$('oh-msg').textContent=t('oh.bad');return}
+const r=await ohSave({...(D.oid?{id:D.oid}:{}),p:$('oh-p').value,town:v('town'),price:num(v('price')),m2:num(v('m2')),land:num(v('land')),y:num(v('y')),ly:v('ly'),url:u,about:$('oh-about').value,shared:$('oh-sh').checked});
+if(!r){$('oh-msg').textContent=$('ld-msg').textContent;return}ohFill();$('oh-box').open=false;D.f={pref:'',max:0,sort:'1',which:'full',st:''};$('ld-max').value='';D.n=12;rLeads();$('ld-list').querySelector(`[data-id="${r.id}"]`)?.scrollIntoView({block:'center'})};
+$('oh-no').onclick=()=>{ohFill();$('oh-box').open=false;rLeads()};
+$('ld-list').addEventListener('click',async e=>{const d=e.target.dataset,id=d.osh||d.oed||d.odl,o=D.own.find(o=>o.id===id);if(!o)return;
+if(d.osh)ohSave({...o,shared:!o.shared});else if(d.oed){ohFill(o);$('oh-box').open=true;rLeads();$('oh-box').scrollIntoView({block:'start'});$('oh-town').focus({preventScroll:true})}
+else if(d.sure){if(await put('/own-delete',{id})){if(D.oid===id)ohFill();await load().catch(()=>{})}}else{d.sure=1;e.target.textContent=t('pe.delq')}})}
+function startLeads(){startOwn();
 $('ld-tabs').onclick=e=>{const k=e.target.dataset.tab;if(k){D.tab=k;rLeads();$('ld-tabs').querySelector(`[data-tab=${k}]`).focus()}};
 $('ld-sum').onclick=e=>{const b=e.target.closest('button');if(b){D.f.st=D.f.st===b.dataset.st?'':b.dataset.st;D.n=12;rLeadList();$('ld-sum').querySelector(`[data-st=${b.dataset.st}]`).focus()}};
 for(const k of['pref','sort','which'])$('ld-'+k).onchange=e=>{D.f[k]=e.target.value;D.n=12;rLeadList()};
